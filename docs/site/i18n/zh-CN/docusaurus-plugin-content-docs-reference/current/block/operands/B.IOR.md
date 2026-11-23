@@ -26,7 +26,7 @@ The current instruction contract is owned by the ASL source linked above.
 <!-- PTO-READER-BLOCK: block-b-ior-mechanism role=mechanism -->
 ## 放置与机制
 
-`B.IOR` 必须出现在活动块的头部，位于块启动之后、第一条主体指令之前。普通块只接受一条记录。有三类操作接受紧邻的第二条记录：TGPR2T、TIMG2COL，以及从 GPR 获取 ExecutionMask 的合格 Local CUBE 形式。
+`B.IOR` 必须出现在活动块的头部，位于块启动之后、第一条主体指令之前。普通块只接受一条记录。TIMG2COL 和通过 GPR 获取 ExecutionMask 的合格 Local CUBE 形式在使用两条记录时要求记录紧邻。零掩码 [B.IOT](B.IOT.md) 可以在 TGPR2T 的两条记录之间执行。此时，后续参与的 B.IOT 会引发故障。
 
 完整操作模式决定消费多少个选择器以及每个选择器的含义。记录本身总是保存四个选择器。输入按操作定义的顺序紧密排列到 `RegSrc0`、`RegSrc1` 与 `RegSrc2` 中，GPR ExecutionMask 字位于所有操作自有输入之后。
 
@@ -313,7 +313,7 @@ end;
 ## Block composition
 
 ```asm
-One B.IOR may appear after BSTART and before the block body when the complete schema declares GPR operands. Eligible Local CUBE ExecutionMask forms may use one or two immediately contiguous records; TGPR2T and TIMG2COL retain their separately owned two-record forms.
+One B.IOR may appear after BSTART and before the block body when the complete schema declares GPR operands. Eligible Local CUBE ExecutionMask forms with two records require the final record to immediately follow the first. TGPR2T checks adjacency at participating B.IOT. TIMG2COL retains its own two-record placement rule.
 Indexed TLSU range descriptor (optional): first B.IOR is BaseGPR, MinIndexGPR, MaxIndexGPR; when combined with a GPR ExecutionMask, a second contiguous B.IOR supplies the mask word(s) and alone sets ExecMaskPresent.
 ```
 
@@ -322,8 +322,8 @@ Indexed TLSU range descriptor (optional): first B.IOR is BaseGPR, MinIndexGPR, M
 <!-- GENERATED-ASL-BEGIN: operation source=asl/block/operands/B.IOR.asl -->
 ```asl
 // B.IOR's complete selected schema is authoritative for record count, source
-// and destination role, omitted fields, and surplus rejection. TGPR2T uses
-// exactly two contiguous source-only records with source arity 3+1. Eligible
+// and destination role, omitted fields, and surplus rejection. TGPR2T
+// checks its 3+1 pair at participating B.IOT as specified above. Eligible
 // Local CUBE ExecutionMask GPR forms append one or two source words after all
 // operation-owned GPR inputs and may use at most two contiguous records; the
 // second is source-only, and the two words (when required) are one carrier.
@@ -422,7 +422,7 @@ end;
 
 ## State effects
 
-- Record the schema-permitted B.IOR selector state: one record for ordinary consumers or up to two immediately contiguous records for TGPR2T, TIMG2COL, or eligible Local CUBE ExecutionMask forms. Effective arity, roles, and ExecMaskPresent applicability derive from the complete operation schema.
+- Record the schema-permitted B.IOR selector state. Effective arity, roles, and ExecMaskPresent applicability derive from the complete operation schema.
 - Inputs are read according to the selected operation before destination publication; executing B.IOR itself modifies no GPR.
 
 ## Memory effects and ordering
@@ -438,7 +438,8 @@ end;
 ## Exceptions
 
 - A nonzero unused field or other operation-schema mismatch raises a block/tile legality fault before operation effects.
-- An out-of-range selector raises Fault_IllegalInstruction before binding state changes. Standalone or body-phase B.IOR raises Illegal Block Exception before binding state changes. Duplicate, noncontiguous, third, misplaced, or schema-inapplicable records and a non-final or inapplicable ExecMaskPresent flag raise Fault_BundleControl or Fault_TileLegality before effects.
+- An out-of-range selector raises Fault_IllegalInstruction before binding state changes. Standalone or body-phase B.IOR raises Illegal Block Exception before binding state changes. Duplicate, third, misplaced, or schema-inapplicable records and a non-final or inapplicable ExecMaskPresent flag raise Fault_BundleControl or Fault_TileLegality before effects.
+- A separated final B.IOR in an eligible Local CUBE ExecutionMask GPR stream raises Fault_BundleControl before binding. For TGPR2T, adjacency is checked before binding a participating B.IOT.
 - For a participating PE with a present indexed TLSU descriptor, S64 MinIndexGPR > MaxIndexGPR raises Fault_TileLegality before that request's indexed memory and Tile destination effects; committed peer effects remain.
 
 ## Examples

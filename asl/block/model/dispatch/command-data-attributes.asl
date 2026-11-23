@@ -170,3 +170,19 @@ begin
         _BundleDataAttributesPresent = TRUE;
     end;
 end;
+
+readonly func BundleFixedPointAttributesCanBePlaced() => boolean
+begin
+    if !_BundleActive ||
+       _BundleBodyActive ||
+       _BundleFixedPointAttributes.valid then
+        return FALSE;
+    end;
+    if _BundleOperation.valid &&
+       _BundleOperation.operation_class != BundleOperation_TileMatrix then
+        return FALSE;
+    end;
+    return !_BundleScalarBindings[[0]].valid &&
+           BundleTileBindingCount() == 0 &&
+           BundleSharedBindingCount() == 0;
+end;

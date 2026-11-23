@@ -19,7 +19,7 @@ This unit is the central switch for block commands. After the top-level owner de
 
 The commands it routes include the header commands `B.CATR`, `B.DATR`, `B.FPATR`, `B.DIM`, `B.IOR`, `B.IOT`, `B.IOS`, `B.SUBVIEW`, and `B.ASSEMBLE`, the lifecycle commands `BSTART`, `BSTOP`, and `B.HINT`, the frame commands, the `HL.Q*` queue commands, and `MCOPY` and `MSET`.
 
-The unit also defines `BundleFixedPointAttributesCanBePlaced`, the placement rule for `B.FPATR`.
+The command handler uses `BundleFixedPointAttributesCanBePlaced` from the [command data attributes](command-data-attributes.md) unit to check `B.FPATR` placement.
 
 <!-- PTO-READER-BLOCK: block-model-dispatch-commands-concepts role=concepts-state -->
 ## Concepts and visible state
@@ -42,7 +42,7 @@ The function checks in a fixed order before any handler effect:
 
 If any fault is recorded, the function returns `CommandExecution_Rejected` and does not advance `TPC`.
 
-`B.FPATR` has a stricter placement rule. It must appear in the header, at most once, before any `B.IOR`, `B.IOT`, or `B.IOS`, and only when the selected operation is a Tile matrix operation or no operation descriptor is installed.
+`B.FPATR` must appear in the header, at most once, before any effective GPR, Local Tile, or Shared Tile binding. The selected operation must be a Tile matrix operation, or the operation descriptor must still be absent. An earlier zero-mask `B.IOT` or `B.IOS` alone leaves `B.FPATR` eligible.
 
 `B.DIM` in register form adds a GPR value and an optional `uimm17` and keeps the low 16 bits. The immediate form uses `imm8`. A second value for the same dimension raises `Fault_BundleControl`.
 
@@ -83,22 +83,7 @@ If the same `B.IOT` had `PEMode` `111`, mask `1111`, and appeared after `BSTOP` 
 
 <!-- GENERATED-ASL-BEGIN: unit source=asl/block/model/dispatch/commands.asl -->
 ```asl
-// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-DISPATCH-COMMANDS","surface":"block","classification":["model","dispatch","commands"],"depends_on":["PTO-BLOCK-MODEL-DISPATCH-COMMAND-DATA-ATTRIBUTES","PTO-BLOCK-MODEL-DISPATCH-INDEXED-TLSU-RANGE-COMMAND-STREAM","PTO-BLOCK-MODEL-DISPATCH-SCALAR-SCHEMA","PTO-BLOCK-MODEL-DISPATCH-START","PTO-BLOCK-MODEL-OPERANDS-RANGE-MODIFIERS"]}
-readonly func BundleFixedPointAttributesCanBePlaced() => boolean
-begin
-    if !_BundleActive ||
-       _BundleBodyActive ||
-       _BundleFixedPointAttributes.valid then
-        return FALSE;
-    end;
-    if _BundleOperation.valid &&
-       _BundleOperation.operation_class != BundleOperation_TileMatrix then
-        return FALSE;
-    end;
-    return !_BundleScalarBindings[[0]].valid &&
-           BundleTileBindingCount() == 0 &&
-           BundleSharedBindingCount() == 0;
-end;
+// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-DISPATCH-COMMANDS","surface":"block","classification":["model","dispatch","commands"],"depends_on":["PTO-BLOCK-MODEL-DISPATCH-COMMAND-DATA-ATTRIBUTES","PTO-BLOCK-MODEL-DISPATCH-INDEXED-TLSU-RANGE-COMMAND-STREAM","PTO-BLOCK-MODEL-DISPATCH-SCALAR-SCHEMA","PTO-BLOCK-MODEL-DISPATCH-START","PTO-BLOCK-MODEL-DISPATCH-TGPR2T-SCHEMA","PTO-BLOCK-MODEL-OPERANDS-RANGE-MODIFIERS"]}
 func ExecuteDecodedBundleCommand(
     instruction: bits(64), form: integer {0..PTO_COMMAND_FORM_COUNT-1},
     length_bits: integer {16,32,48,64}) => CommandExecutionStatus
@@ -279,7 +264,10 @@ begin
                 CommandDecodedReg5(instruction, form, CommandField_RegSrc2),
                 if selected_tgpr2t && binding_index == 1 &&
                    !execution_mask_present then 1 else 3,
-                execution_mask_present); BundleMarkIndexedTLSURangeMaskSecondPending(binding_index == 0 && !execution_mask_present);
+                execution_mask_present);
+            _BundleScalarBindings[[binding_index]].command_pc = ReadTPC();
+            BundleMarkIndexedTLSURangeMaskSecondPending(
+                binding_index == 0 && !execution_mask_present);
         when CommandHandler_BindBundleTileIO =>
             let pe_mode = DecodeCommandOperandRaw(
                 instruction, form, CommandField_PEMode)[2:0];
@@ -309,7 +297,8 @@ begin
                 WriteTPC(ReadTPC() + (Zeros{PTO_XLEN} + (length_bits DIV 8)));
                 return CommandExecution_Executed;
             end;
-            if BundleTGPR2TSelected() && !BundleTGPR2TScalarBindingsComplete() then
+            if BundleTGPR2TSelected() &&
+               !BundleTGPR2TScalarBindingsReadyForDestination() then
                 SetFault(Fault_BundleControl, ReadTPC());
                 return CommandExecution_Rejected;
             end;
@@ -319,7 +308,8 @@ begin
                 return CommandExecution_Rejected;
             end;
             if !BundleTileMaskCanAppend(pe_mask) ||
-                (local_destination && tile_size == 0) then
+                (local_destination && tile_size == 0) ||
+                BundleTileBindingCount() >= 4 then
                 SetFault(Fault_TileLegality, ReadTPC());
                 return CommandExecution_Rejected;
             end;

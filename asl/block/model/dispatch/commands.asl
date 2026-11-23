@@ -1,19 +1,4 @@
-// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-DISPATCH-COMMANDS","surface":"block","classification":["model","dispatch","commands"],"depends_on":["PTO-BLOCK-MODEL-DISPATCH-COMMAND-DATA-ATTRIBUTES","PTO-BLOCK-MODEL-DISPATCH-INDEXED-TLSU-RANGE-COMMAND-STREAM","PTO-BLOCK-MODEL-DISPATCH-SCALAR-SCHEMA","PTO-BLOCK-MODEL-DISPATCH-START","PTO-BLOCK-MODEL-OPERANDS-RANGE-MODIFIERS"]}
-readonly func BundleFixedPointAttributesCanBePlaced() => boolean
-begin
-    if !_BundleActive ||
-       _BundleBodyActive ||
-       _BundleFixedPointAttributes.valid then
-        return FALSE;
-    end;
-    if _BundleOperation.valid &&
-       _BundleOperation.operation_class != BundleOperation_TileMatrix then
-        return FALSE;
-    end;
-    return !_BundleScalarBindings[[0]].valid &&
-           BundleTileBindingCount() == 0 &&
-           BundleSharedBindingCount() == 0;
-end;
+// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-DISPATCH-COMMANDS","surface":"block","classification":["model","dispatch","commands"],"depends_on":["PTO-BLOCK-MODEL-DISPATCH-COMMAND-DATA-ATTRIBUTES","PTO-BLOCK-MODEL-DISPATCH-INDEXED-TLSU-RANGE-COMMAND-STREAM","PTO-BLOCK-MODEL-DISPATCH-SCALAR-SCHEMA","PTO-BLOCK-MODEL-DISPATCH-START","PTO-BLOCK-MODEL-DISPATCH-TGPR2T-SCHEMA","PTO-BLOCK-MODEL-OPERANDS-RANGE-MODIFIERS"]}
 func ExecuteDecodedBundleCommand(
     instruction: bits(64), form: integer {0..PTO_COMMAND_FORM_COUNT-1},
     length_bits: integer {16,32,48,64}) => CommandExecutionStatus
@@ -194,7 +179,10 @@ begin
                 CommandDecodedReg5(instruction, form, CommandField_RegSrc2),
                 if selected_tgpr2t && binding_index == 1 &&
                    !execution_mask_present then 1 else 3,
-                execution_mask_present); BundleMarkIndexedTLSURangeMaskSecondPending(binding_index == 0 && !execution_mask_present);
+                execution_mask_present);
+            _BundleScalarBindings[[binding_index]].command_pc = ReadTPC();
+            BundleMarkIndexedTLSURangeMaskSecondPending(
+                binding_index == 0 && !execution_mask_present);
         when CommandHandler_BindBundleTileIO =>
             let pe_mode = DecodeCommandOperandRaw(
                 instruction, form, CommandField_PEMode)[2:0];
@@ -224,7 +212,8 @@ begin
                 WriteTPC(ReadTPC() + (Zeros{PTO_XLEN} + (length_bits DIV 8)));
                 return CommandExecution_Executed;
             end;
-            if BundleTGPR2TSelected() && !BundleTGPR2TScalarBindingsComplete() then
+            if BundleTGPR2TSelected() &&
+               !BundleTGPR2TScalarBindingsReadyForDestination() then
                 SetFault(Fault_BundleControl, ReadTPC());
                 return CommandExecution_Rejected;
             end;
@@ -234,7 +223,8 @@ begin
                 return CommandExecution_Rejected;
             end;
             if !BundleTileMaskCanAppend(pe_mask) ||
-                (local_destination && tile_size == 0) then
+                (local_destination && tile_size == 0) ||
+                BundleTileBindingCount() >= 4 then
                 SetFault(Fault_TileLegality, ReadTPC());
                 return CommandExecution_Rejected;
             end;
