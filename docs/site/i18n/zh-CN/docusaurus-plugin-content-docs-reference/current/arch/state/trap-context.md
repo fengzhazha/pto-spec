@@ -15,7 +15,7 @@ This page is a generated reference view of the normative ASL unit.
 <!-- PTO-READER-BLOCK: arch-trap-context-purpose-scope role=purpose-scope -->
 ## 用途与范围
 
-`asl/arch/state/trap-context.asl` 拥有六个函数：`SavePortableTrapContext`、`SaveTrapContext`、`PortableTrapContextRecoverable`、`TrapContextRecoverable`、`RecoverPortableTrapContext` 与 `RecoverTrapContext`。它们作用于 `_TrapContexts`，该状态在 `asl/arch/programming-model/execution-context.asl` 中声明为 `array [[PTO_ACR_COUNT]] of TrapContext`，其中 `PTO_ACR_COUNT` 为 `16`；它们还作用于目标环的上下文寄存器组。
+`asl/arch/state/trap-context.asl` 定义可移植路径和上下文寄存器路径，用于保存、校验和恢复陷阱上下文。这些路径使用目标环的上下文寄存器组，以及在 `asl/arch/programming-model/execution-context.asl` 中声明为 `array [[PTO_ACR_COUNT]] of TrapContext` 的 `_TrapContexts`，其中 `PTO_ACR_COUNT` 为 `16`。`ReadTrapContextRegisterImage` 和 `WriteTrapContextRegisterImage` 让 `ACRE` 在同环故障将覆盖寄存器时保留原有 ECSTATE 和扩展 EBARG 各字的精确值。
 
 元素类型 `TrapContext` 声明在 `asl/arch/data-types/trap-context.asl`，共有 `41` 个字段；保存束控制状态、内存重放状态、队列与谓词寄存器，才使陷阱能够在束内部恢复执行，而不只是在束边界恢复。
 
@@ -288,6 +288,32 @@ begin
     end;
     WriteContextRegister(target, 0x0f4d, Zeros{PTO_XLEN});
     WriteContextRegister(target, 0x0f4e, Zeros{PTO_XLEN});
+end;
+
+// The register portion of the image written by SaveTrapContext.
+type TrapContextRegisterImage of record {
+    ecstate: Word,
+    ebarg: array [[15]] of Word
+};
+
+readonly func ReadTrapContextRegisterImage(target: AccessControlRing)
+    => TrapContextRegisterImage
+begin
+    var image: TrapContextRegisterImage;
+    image.ecstate = ReadContextRegister(target, 0x0f00);
+    for offset = 0 to 14 do
+        image.ebarg[[offset]] = ReadContextRegister(target, 0x0f40 + offset);
+    end;
+    return image;
+end;
+
+func WriteTrapContextRegisterImage(target: AccessControlRing,
+                                   image: TrapContextRegisterImage)
+begin
+    WriteContextRegister(target, 0x0f00, image.ecstate);
+    for offset = 0 to 14 do
+        WriteContextRegister(target, 0x0f40 + offset, image.ebarg[[offset]]);
+    end;
 end;
 
 // A fresh kernel launch retires every recovery image owned by the previous

@@ -15,7 +15,7 @@ This page is a generated reference view of the normative ASL unit.
 <!-- PTO-READER-BLOCK: arch-trap-context-purpose-scope role=purpose-scope -->
 ## Purpose and scope
 
-`asl/arch/state/trap-context.asl` owns six functions: `SavePortableTrapContext`, `SaveTrapContext`, `PortableTrapContextRecoverable`, `TrapContextRecoverable`, `RecoverPortableTrapContext` and `RecoverTrapContext`. They work on `_TrapContexts`, declared in `asl/arch/programming-model/execution-context.asl` as `array [[PTO_ACR_COUNT]] of TrapContext` with `PTO_ACR_COUNT` `16`, and on the context-register bank of the target ring.
+`asl/arch/state/trap-context.asl` owns the portable and context-register paths for saving, validating and recovering a trap context. They work on `_TrapContexts`, declared in `asl/arch/programming-model/execution-context.asl` as `array [[PTO_ACR_COUNT]] of TrapContext` with `PTO_ACR_COUNT` `16`, and on the context-register bank of the target ring. `ReadTrapContextRegisterImage` and `WriteTrapContextRegisterImage` let `ACRE` retain the exact ECSTATE and extended EBARG words when a same-ring fault would overwrite them.
 
 `TrapContext` is declared in `asl/arch/data-types/trap-context.asl` and has `41` fields; saving bundle control state, memory replay state, the queues and the predicate registers is what makes a trap resumable inside a bundle, not only at a bundle boundary.
 
@@ -288,6 +288,32 @@ begin
     end;
     WriteContextRegister(target, 0x0f4d, Zeros{PTO_XLEN});
     WriteContextRegister(target, 0x0f4e, Zeros{PTO_XLEN});
+end;
+
+// The register portion of the image written by SaveTrapContext.
+type TrapContextRegisterImage of record {
+    ecstate: Word,
+    ebarg: array [[15]] of Word
+};
+
+readonly func ReadTrapContextRegisterImage(target: AccessControlRing)
+    => TrapContextRegisterImage
+begin
+    var image: TrapContextRegisterImage;
+    image.ecstate = ReadContextRegister(target, 0x0f00);
+    for offset = 0 to 14 do
+        image.ebarg[[offset]] = ReadContextRegister(target, 0x0f40 + offset);
+    end;
+    return image;
+end;
+
+func WriteTrapContextRegisterImage(target: AccessControlRing,
+                                   image: TrapContextRegisterImage)
+begin
+    WriteContextRegister(target, 0x0f00, image.ecstate);
+    for offset = 0 to 14 do
+        WriteContextRegister(target, 0x0f40 + offset, image.ebarg[[offset]]);
+    end;
 end;
 
 // A fresh kernel launch retires every recovery image owned by the previous
