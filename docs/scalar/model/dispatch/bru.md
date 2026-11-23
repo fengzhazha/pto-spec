@@ -60,7 +60,7 @@ Whether a setter is allowed in the current bundle is checked earlier, by `Scalar
 
 Only `J` and `JR` install TPC here; top-level dispatch advances TPC for every other BRU form after success.
 
-`ScalarImplicitSourceOperandsLegal` checks T#1 availability for `C.SDI`, `C.SLLI`, `C.SRLI`, and `C.SWI`. It does not list `C.CMP.EQI` or `C.CMP.NEI`.
+For `C.CMP.EQI` and `C.CMP.NEI`, top-level dispatch checks the implicit source through [`ScalarImplicitSourceOperandsLegal`](../types/operands.md) before reaching this handler.
 
 <!-- PTO-READER-BLOCK: scalar-model-dispatch-bru-example role=example-usage -->
 ## Non-normative reading example

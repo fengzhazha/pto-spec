@@ -60,7 +60,7 @@ This page is a generated reference view of the normative ASL unit.
 
 此处只有 `J` 和 `JR` 安装 TPC；其他 BRU 形式在成功后由顶层分派推进 TPC。
 
-`ScalarImplicitSourceOperandsLegal` 为 `C.SDI`、`C.SLLI`、`C.SRLI` 和 `C.SWI` 检查 T#1 的可用性。它没有列出 `C.CMP.EQI` 或 `C.CMP.NEI`。
+对于 `C.CMP.EQI` 和 `C.CMP.NEI`，顶层分派先通过 [`ScalarImplicitSourceOperandsLegal`](../types/operands.md) 检查隐含源，再调用此处理函数。
 
 <!-- PTO-READER-BLOCK: scalar-model-dispatch-bru-example role=example-usage -->
 ## 非规范阅读示例
