@@ -59,6 +59,33 @@ begin
         as integer {0..3};
 end;
 
+readonly func TMOVCopySharedTileElement(
+    destination: TileInfo,
+    source: TileInfo,
+    destination_element: PackedTileElementIndex,
+    source_element: PackedTileElementIndex) => TileInfo
+begin
+    return TileInfoWithLogicalElementAndDefined(destination,
+        destination_element, TileReadLogicalElement(source, source_element),
+        TileLogicalElementDefined(source, source_element));
+end;
+
+readonly func TMOVTileValidDefinedCount(tile: TileInfo) => integer {0..524288}
+begin
+    var count: integer {0..524288} = 0;
+    for row = 0 to tile.valid_rows - 1 looplimit 65536 do
+        for column = 0 to tile.valid_columns - 1 looplimit 65536 do
+            let element = TileLogicalLinearIndex(tile,
+                row as integer {0..65535},
+                column as integer {0..65535});
+            if TileLogicalElementDefined(tile, element) then
+                count = (count + 1) as integer {0..524288};
+            end;
+        end;
+    end;
+    return count;
+end;
+
 func TMOVSharedToLocalToValue(destination: TileOutputValueTarget,
                               shared_tile_id: SharedTileID,
                               shared_tile: TileInfo,
@@ -75,13 +102,21 @@ begin
            result.layout == shared_tile.layout;
     for element = 0 to shared_tile.rows * shared_tile.columns - 1
         looplimit 524288 do
-        result = TileInfoWithLogicalElement(result,
-            element as PackedTileElementIndex,
-            ReadSharedTileWord(shared_tile_id,
-                element as PackedTileElementIndex));
+        let index = element as PackedTileElementIndex;
+        result = TMOVCopySharedTileElement(result, shared_tile, index, index);
     end;
-    result.contents_defined = TRUE;
-    return TileWithValidRegionDefined(result);
+    if TilePackedRowsHavePhysicalSlack(shared_tile) then
+        for row = 0 to shared_tile.rows - 1 looplimit 65536 do
+            let index = TilePackedRowSlackIndex(shared_tile,
+                row as integer {0..65535});
+            result = TMOVCopySharedTileElement(result, shared_tile, index,
+                index);
+        end;
+    end;
+    result.defined_valid_elements = TMOVTileValidDefinedCount(result);
+    result.contents_defined = result.defined_valid_elements ==
+        result.valid_rows * result.valid_columns;
+    return result;
 end;
 
 func TMOVSharedToLocalPerPEToValue(
@@ -91,6 +126,7 @@ func TMOVSharedToLocalPerPEToValue(
 begin
     var result = destination.value;
     if pe_mask == Zeros{4} then return result; end;
+    var all_selected_contents_defined = TRUE;
     var first_pe : integer {0..3} = 0;
     var last_pe : integer {0..3} = 3;
     if _CurrentPEContextValid then
@@ -101,7 +137,7 @@ begin
         let agent = pe as MemoryAgentId;
         if pe_mask[PTOPEMaskBitOfPEIdentity(agent)] == '1' then
             let source_tile = per_pe_tiles[[agent]];
-            assert source_tile.allocated && source_tile.contents_defined;
+            assert source_tile.allocated;
             assert result.capacity_bytes == source_tile.capacity_bytes;
             assert result.rows == source_tile.rows &&
                    result.columns == source_tile.columns &&
@@ -111,17 +147,26 @@ begin
                    result.layout == source_tile.layout;
             for element = 0 to source_tile.rows * source_tile.columns - 1
                 looplimit 524288 do
-                let value = TileReadLogicalElement(source_tile,
-                    element as PackedTileElementIndex);
-                result = TileInfoWithLogicalElement(result,
-                    element as PackedTileElementIndex, value);
+                let index = element as PackedTileElementIndex;
+                result = TMOVCopySharedTileElement(result, source_tile, index,
+                    index);
             end;
+            if TilePackedRowsHavePhysicalSlack(source_tile) then
+                for row = 0 to source_tile.rows - 1 looplimit 65536 do
+                    let index = TilePackedRowSlackIndex(source_tile,
+                        row as integer {0..65535});
+                    result = TMOVCopySharedTileElement(result, source_tile,
+                        index, index);
+                end;
+            end;
+            all_selected_contents_defined =
+                all_selected_contents_defined && source_tile.contents_defined;
         end;
     end;
-    result.contents_defined = pe_mask == '1111';
-    if pe_mask == '1111' then
-        result = TileWithValidRegionDefined(result);
-    end;
+    result.defined_valid_elements = TMOVTileValidDefinedCount(result);
+    result.contents_defined = all_selected_contents_defined &&
+        result.defined_valid_elements ==
+            result.valid_rows * result.valid_columns;
     return result;
 end;
 

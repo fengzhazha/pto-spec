@@ -564,12 +564,37 @@ begin
         let source_index = (offset_elements + element)
             as PackedTileElementIndex;
         let destination_index = element as PackedTileElementIndex;
-        tile = TileInfoWithLogicalElement(tile, destination_index,
-            ReadSharedTileWord(shared_tile_id, source_index));
+        tile = TileInfoWithLogicalElementAndDefined(tile, destination_index,
+            TileReadLogicalElement(parent, source_index),
+            TileLogicalElementDefined(parent, source_index));
     end;
-    tile.contents_defined = TRUE;
-    tile.defined_valid_elements =
-        (tile.valid_rows * tile.valid_columns) as integer {0..524288};
+    if TilePackedRowsHavePhysicalSlack(tile) then
+        for row = 0 to tile.rows - 1 looplimit 65536 do
+            let destination_index = TilePackedRowSlackIndex(tile,
+                row as integer {0..65535});
+            let source_index = (offset_elements + destination_index)
+                as PackedTileElementIndex;
+            tile = TileInfoWithPackedRowSlack(tile,
+                row as integer {0..65535},
+                TileReadLogicalElement(parent, source_index),
+                TileLogicalElementDefined(parent, source_index));
+        end;
+    end;
+    tile.defined_valid_elements = 0;
+    for row = 0 to tile.valid_rows - 1 looplimit 65536 do
+        for column = 0 to tile.valid_columns - 1 looplimit 65536 do
+            let destination_index = TileLogicalLinearIndex(tile,
+                row as integer {0..65535},
+                column as integer {0..65535});
+            if TileLogicalElementDefined(tile, destination_index) then
+                tile.defined_valid_elements =
+                    (tile.defined_valid_elements + 1)
+                        as integer {0..524288};
+            end;
+        end;
+    end;
+    tile.contents_defined = tile.defined_valid_elements ==
+        tile.valid_rows * tile.valid_columns;
     return tile;
 end;
 readonly func MaterializeBundleSharedSubview(
