@@ -169,14 +169,19 @@ end;
 
 readonly func SelectedBundleTileScalarElementwiseSourceLegal(
     source: TileIndex,
-    data_type: TileDataType) => boolean
+    data_type: TileDataType,
+    raw_carrier: boolean) => boolean
 begin
     return TileElementwiseDescriptorLegal(source) &&
            _Tiles[[source]].storage_kind == TileStorage_Numeric &&
            TileCarrierWidthCompatible(_Tiles[[source]].data_type, data_type) &&
            TileElementwiseLayoutSupported(_Tiles[[source]].layout) &&
            SelectedBundleComparisonSourceContentsDefined(source) &&
-           TileElementwiseSourceEncodingsValid(source) &&
+           (if raw_carrier then
+                TileElementwiseSourceEncodingsValidAs(source, data_type)
+            else
+                TileElementwiseSourceEncodingsValid(source)
+            end) &&
            SelectedBundleComparisonShapeMatches(source);
 end;
 
@@ -219,7 +224,8 @@ begin
        !TileElementwiseLayoutSupported(CurrentBundleTileLayout()) ||
        !SelectedBundleTileScalarElementwiseSourceLegal(
            binding.source0,
-           data_type) then
+           data_type,
+           raw_carrier) then
         return FALSE;
     end;
     if !raw_carrier &&
