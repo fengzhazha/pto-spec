@@ -210,6 +210,7 @@ end;
 
 - For each valid element compute the selected profile's same-type natural exponential.
 - Accumulate all element status flags, apply selected physical padding, and publish payload, definedness, numeric status, and destination descriptor atomically; rejection leaves architectural state unchanged.
+- TF32, HF32, E4M3 and E5M2 steps use the result and flag rules of PTO-TILE-NARROW-ARITHMETIC-001.
 
 ## Memory effects and ordering
 

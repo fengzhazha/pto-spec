@@ -224,6 +224,7 @@ end;
 - Integer width, floating rounding, exceptional values, signed-zero behavior, and numeric status are exactly the corresponding TMUL typed operation.
 - Apply the selected PadValue to physical destination coordinates outside the valid result rectangle.
 - Publish the complete renamed destination atomically after every element succeeds.
+- TF32, HF32, E4M3 and E5M2 steps use the result and flag rules of PTO-TILE-NARROW-ARITHMETIC-001.
 
 ## Memory effects and ordering
 

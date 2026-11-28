@@ -133,7 +133,14 @@ S32 MAX with old `0xFFFFFFFF` (-1) and value 1 keeps 1, because the comparison i
 // ndf: kind=contract level=L1 layer=tile status=accepted
 // INC and DEC are U32 limit operations: inc returns zero at or above the
 // limit, while dec returns the limit for zero or above-limit old values.
+// Both ATOM and RED MUST use the low 32 bits of the old value and limit.
 // NDF-END: PTO-ATOM-RED-INC-DEC-SEMANTICS-001
+// NDF-BEGIN: PTO-ATOM-RED-MIN-MAX-SEMANTICS-001
+// ndf: kind=contract level=L1 layer=tile status=accepted
+// Indexed ATOM and RED MIN/MAX MUST compare the low DataType-width bits of
+// the old GM element and Tile input as signed S32/S64 or unsigned U32/U64.
+// ATOM MUST return the old GM element with its existing result representation.
+// NDF-END: PTO-ATOM-RED-MIN-MAX-SEMANTICS-001
 // NDF-BEGIN: PTO-ATOM-RED-POPC-SEMANTICS-001
 // ndf: kind=contract level=L1 layer=tile status=accepted
 // mscatter.popc contributes one U32 increment per valid effective GM address and
@@ -471,21 +478,17 @@ begin
             end;
             return (GMRawElementValue(old, data_type) +
                     GMRawElementValue(value, data_type), TRUE);
-        when GMAtomic_INC => return (GMIncValue(old, value), TRUE);
-        when GMAtomic_DEC => return (GMDecValue(old, value), TRUE);
+        when GMAtomic_INC =>
+            return (GMReductionResult(GMReduction_INC, data_type, old, value), TRUE);
+        when GMAtomic_DEC =>
+            return (GMReductionResult(GMReduction_DEC, data_type, old, value), TRUE);
         when GMAtomic_AND => return (old AND value, TRUE);
         when GMAtomic_OR => return (old OR value, TRUE);
         when GMAtomic_XOR => return (old XOR value, TRUE);
         when GMAtomic_MAX =>
-            if TileDataTypeIsSigned(data_type) then
-                if SInt(old) > SInt(value) then return (old, TRUE); else return (value, TRUE); end;
-            end;
-            if UInt(old) > UInt(value) then return (old, TRUE); else return (value, TRUE); end;
+            return (GMReductionResult(GMReduction_MAX, data_type, old, value), TRUE);
         when GMAtomic_MIN =>
-            if TileDataTypeIsSigned(data_type) then
-                if SInt(old) < SInt(value) then return (old, TRUE); else return (value, TRUE); end;
-            end;
-            if UInt(old) < UInt(value) then return (old, TRUE); else return (value, TRUE); end;
+            return (GMReductionResult(GMReduction_MIN, data_type, old, value), TRUE);
     end;
 end;
 

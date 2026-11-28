@@ -192,6 +192,7 @@ end;
 
 - Signed integers use signed division, unsigned integers use unsigned division, and floating values use the selected floating division profile.
 - The valid quotient and selected physical padding publish atomically; rejection leaves descriptor, payload, and allocation state unchanged.
+- TF32, HF32, E4M3 and E5M2 steps use the result and flag rules of PTO-TILE-NARROW-ARITHMETIC-001.
 
 ## Memory effects and ordering
 

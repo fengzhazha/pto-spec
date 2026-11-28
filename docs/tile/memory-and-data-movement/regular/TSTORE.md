@@ -174,7 +174,7 @@ end;
 ```asm
 The Local form uses TLSU Function 1, exactly one terminating source B.IOT, at most one B.IOR, and no B.IOS.
 The Shared form uses canonical TLSU Function 1, exactly one source B.IOS, at most one B.IOR, no B.IOT, and any nonzero consumer PE_MASK; optional B.SUBVIEW supplies the only partial-source range.
-The Local CUBE form uses Function 1, explicit B.DATR M322ND, M162ND, or N82ND with DTYPE_NONE, explicit LB0/LB1, absent LB2, and one persistent source B.IOT.
+The Local CUBE form uses Function 1, explicit B.DATR M322ND, M162ND, or N82ND with DTYPE_NONE, positive effective LB0/LB1 and effective LB2=1 for Normal CUBE, and one persistent source B.IOT.
 ```
 
 ## Operation
@@ -225,12 +225,10 @@ begin
 end;
 
 pure func TSTORECubeDimensionsLegal(
-    lb0_present: boolean, lb0: integer {0..65535},
-    lb1_present: boolean, lb1: integer {0..65535},
-    lb2_present: boolean) => boolean
+    lb0: integer {0..65535}, lb1: integer {0..65535},
+    lb2: integer {0..65535}) => boolean
 begin
-    return lb0_present && lb0 != 0 &&
-           lb1_present && lb1 != 0 && !lb2_present;
+    return lb0 != 0 && lb1 != 0 && lb2 == 1;
 end;
 ```
 <!-- GENERATED-ASL-END: operation -->
@@ -249,7 +247,9 @@ end;
 - The completed block has exactly one source domain. Function 1 accepts one Local B.IOT or one Shared B.IOS; Shared source access requires whole-parent readiness and publication.
 - Shared PE_MASK selects participating consumer PEs and never infers quarter selection. B.SUBVIEW is the explicit source range mechanism.
 - ValidCol and ValidRow are nonzero, ValidCol does not exceed physical Col, and the resolved valid rectangle fits the persistent source descriptor.
-- The existing explicit ND2M32/M322ND Local conversion forms admit FP64, S64 and U64 with 256 physical bytes per column under issue #371; ordinary and Shared form layout rules remain owned separately.
+- The ND2M32 and M322ND Local conversion forms admit FP64, S64, and U64 using the #371 double-CELL mapping. ND2N8 TLOAD also admits U64.
+- Normal Local NORM stores the top-left ValidRow by ValidCol rectangle of a matching RowMajor source. Effective Col bounds ValidCol and derives the omitted dense GM byte stride independently of source physical pitch.
+- Atomic Local NORM uses effective Col=1 when LB2 is omitted and requires explicit LB2 matching a multi-column source. Atomic CUBE uses explicit positive LB0/LB1 and absent LB2 under PTO-TSTORE-STRIDED-ATOMIC-RED-001.
 
 ## State effects
 

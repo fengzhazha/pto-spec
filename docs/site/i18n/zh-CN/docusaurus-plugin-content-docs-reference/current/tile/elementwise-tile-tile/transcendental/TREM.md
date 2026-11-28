@@ -190,7 +190,7 @@ end;
 
 ## State effects
 
-- Signed integer modulo uses floor division so a nonzero result has the divisor's sign; unsigned integers use ordinary unsigned remainder and floating values use the selected modulo profile.
+- Signed integer modulo uses floor division so a nonzero result has the divisor's sign; unsigned integers use ordinary unsigned remainder and floating values use the shared floor modulo profile PTO-TILE-FLOAT-MODULO-001 and contribute its numeric status.
 - The valid modulo result and selected physical padding publish atomically; rejection leaves descriptor, payload, and allocation state unchanged.
 
 ## Memory effects and ordering

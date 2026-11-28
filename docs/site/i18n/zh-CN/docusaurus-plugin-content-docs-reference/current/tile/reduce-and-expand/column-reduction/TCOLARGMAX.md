@@ -215,6 +215,7 @@ end;
 - For each valid column, compute an increasing-row TMAX scan that retains the lowest winning index.
 - Write the selected row index as U32; equal winning values retain the lowest index.
 - Apply the selected PadValue to physical destination coordinates outside the valid result rectangle, then publish the complete result atomically.
+- An all-NaN floating axis produces index zero and accumulates ordinary typed step flags under PTO-TILE-ARG-REDUCTION-NAN-001.
 
 ## Memory effects and ordering
 

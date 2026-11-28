@@ -177,7 +177,7 @@ end;
 
 ```asm
 BSTART.GMOV DataType; optional B.DATR Layout; one terminating B.IOT with one Local source and one Local destination; optional B.IOR peer_tid; BSTOP
-B.IOS and B.DIM are not members of a GMOV schema.
+GMOV uses Local operands and requires every effective B.DIM value to equal one.
 ```
 
 ## Operation
@@ -233,7 +233,7 @@ end;
 
 ## Exceptions
 
-- Reserved DataType, malformed bindings, any Shared binding or B.DIM, incompatible descriptors, non-ready Core4 source, or any PE peer_tid outside 0..3 raises an Illegal Block exception before requests, allocation, destination writes, or events.
+- Reserved DataType, malformed bindings, any Shared binding or effective B.DIM value other than one, incompatible descriptors, non-ready Core4 source, or any PE peer_tid outside 0..3 raises an Illegal Block exception before requests, allocation, destination writes, or events.
 - Core4 convergence and source readiness are one combined preflight; a failed attempt exposes no partial destination.
 
 ## Examples

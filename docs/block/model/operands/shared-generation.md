@@ -78,7 +78,7 @@ In encoded witness `PTO-AVS-BLOCK-SHARED-TLSU-ASSEMBLE-PE-009`, four PEs use the
 
 <!-- GENERATED-ASL-BEGIN: unit source=asl/block/model/operands/shared-generation.asl -->
 ```asl
-// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-OPERANDS-SHARED-GENERATION","surface":"block","classification":["model","operands","shared-generation"],"depends_on":["PTO-BLOCK-MODEL-OPERANDS-SHARED-BINDINGS","PTO-BLOCK-MODEL-STATE-SHARED-GENERATION"]}
+// PTO-UNIT: {"id":"PTO-BLOCK-MODEL-OPERANDS-SHARED-GENERATION","surface":"block","classification":["model","operands","shared-generation"],"depends_on":["PTO-BLOCK-MODEL-OPERANDS-SHARED-BINDINGS","PTO-BLOCK-MODEL-STATE-SHARED-GENERATION","PTO-TILE-MODEL-MEMORY-SHARED-MOVEMENT-VALUES"]}
 // NDF-BEGIN: PTO-B-ASSEMBLE-SHARED-GENERATION-001
 // ndf: kind=contract level=L1 layer=block status=accepted
 // A Shared B.ASSEMBLE generation MUST retain the previously published Sx
@@ -558,8 +558,6 @@ begin
     end;
     tile.defined_elements = Zeros{PTO_MODEL_TILE_ELEMENTS};
     tile.packed_defined_elements = zero_packed_tile_elements;
-    tile.defined_valid_elements = 0;
-    tile.contents_defined = FALSE;
     for element = 0 to selected_elements - 1 looplimit 524288 do
         let source_index = (offset_elements + element)
             as PackedTileElementIndex;
@@ -568,31 +566,8 @@ begin
             TileReadLogicalElement(parent, source_index),
             TileLogicalElementDefined(parent, source_index));
     end;
-    if TilePackedRowsHavePhysicalSlack(tile) then
-        for row = 0 to tile.rows - 1 looplimit 65536 do
-            let destination_index = TilePackedRowSlackIndex(tile,
-                row as integer {0..65535});
-            let source_index = (offset_elements + destination_index)
-                as PackedTileElementIndex;
-            tile = TileInfoWithPackedRowSlack(tile,
-                row as integer {0..65535},
-                TileReadLogicalElement(parent, source_index),
-                TileLogicalElementDefined(parent, source_index));
-        end;
-    end;
-    tile.defined_valid_elements = 0;
-    for row = 0 to tile.valid_rows - 1 looplimit 65536 do
-        for column = 0 to tile.valid_columns - 1 looplimit 65536 do
-            let destination_index = TileLogicalLinearIndex(tile,
-                row as integer {0..65535},
-                column as integer {0..65535});
-            if TileLogicalElementDefined(tile, destination_index) then
-                tile.defined_valid_elements =
-                    (tile.defined_valid_elements + 1)
-                        as integer {0..524288};
-            end;
-        end;
-    end;
+    tile = CopySharedTilePackedRowSlack(tile, parent, offset_elements);
+    tile.defined_valid_elements = SharedTileValidDefinedCount(tile);
     tile.contents_defined = tile.defined_valid_elements ==
         tile.valid_rows * tile.valid_columns;
     return tile;

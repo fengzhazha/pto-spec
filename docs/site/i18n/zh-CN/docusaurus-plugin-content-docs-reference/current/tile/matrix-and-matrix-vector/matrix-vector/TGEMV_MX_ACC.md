@@ -3,7 +3,7 @@
 
 **Normative ASL source:** `asl/tile/matrix-and-matrix-vector/matrix-vector/TGEMV_MX_ACC.asl`
 
-Multiply the scaled matrix and vector and accumulate into the supplied Tile.
+Seed the scaled matrix-vector product with C and publish the result in distinct D.
 
 ## Normative identity {#PTO-INST-TILE-TGEMV-MX-ACC}
 
@@ -212,7 +212,7 @@ end;
 - Encoded DataType is always AType. Omitted B.DATR preserves AType as BType, selects RNE, and disables saturation.
 - Omitted LB0, LB1, and LB2 default M, N, and K independently to one; TGEMV fixes M to one.
 - Exactly one all-zero B.FPATR selects no conversion, activation, or reduction; B.IOR and auxiliary B.IOT operands exist only when a selected postprocess mode requires them.
-- Local A uses persistent CUBE_M16 or CUBE_M32, Local B uses persistent CUBE_N8, and D is newly allocated in A's M layout; Local C also uses A's M layout. M is fixed to one; N and K are arbitrary positive values independent of per-PE TSize. Required E8M0 scales remain ordinary row-major Tiles.
+- Local A uses persistent CUBE_M16 or CUBE_M32, Local B uses persistent CUBE_N8, and D is newly allocated in A's M layout; Local C also uses A's M layout. M is fixed to one; N and K are arbitrary positive values independent of per-PE TSize. Each required scale is a Local E8M0 Tile in one CUBE_M32 row block. ScaleA has stored-valid shape [1,G_A] and ScaleB [N,G_B]. Each G is ceil(K/32) and a bound ScaleB requires N<=32.
 - TransA=0 and TransB=0 select no logical transpose. TGEMV requires both controls to remain zero.
 - C and D are both mandatory. In decoded blocks C's six-bit relative selector must differ from zero-extended DstTile before rename; direct Tile calls require destination TileIndex to differ from accumulator TileIndex.
 - Omitted CCTRL selects 00: final D output and no transparent-cache hint.
@@ -220,21 +220,23 @@ end;
 ## Legality
 
 - The carrier selects exactly CUBE Function 22 and TileOperation_TGEMV_MX_ACC.
-- Local A uses persistent CUBE_M16 or CUBE_M32, Local B uses persistent CUBE_N8, and D is newly allocated in A's M layout; Local C also uses A's M layout. M is fixed to one; N and K are arbitrary positive values independent of per-PE TSize. Required E8M0 scales remain ordinary row-major Tiles.
+- Local A uses persistent CUBE_M16 or CUBE_M32, Local B uses persistent CUBE_N8, and D is newly allocated in A's M layout; Local C also uses A's M layout. M is fixed to one; N and K are arbitrary positive values independent of per-PE TSize. Each required scale is a Local E8M0 Tile in one CUBE_M32 row block. ScaleA has stored-valid shape [1,G_A] and ScaleB [N,G_B]. Each G is ceil(K/32) and a bound ScaleB requires N<=32.
 - C and D are both mandatory. In decoded blocks C's six-bit relative selector must differ from zero-extended DstTile before rename; direct Tile calls require destination TileIndex to differ from accumulator TileIndex.
 - TGEMV is Local-only: TransA and TransB are zero and every effective Shared binding rejects before effects.
-- Each matrix side independently requires an E8M0 scale exactly when its MX input type is not FP16 or BF16. C is one explicit Local MxN accumulator source and D is a distinct newly published destination; C's encoded relative selector and D's zero-extended DstTile hand must differ before rename. M is fixed to one and every Shared binding is illegal.
+- AType and BType each admit FP16, BF16, E4M3, E5M2, E2M1X2, and E1M2X2. FP16 and BF16 omit their scale. Each other admitted type independently requires a group-32 E8M0 scale in Local CUBE_M32. C is one explicit Local MxN accumulator source and D is a distinct newly published destination; C's encoded relative selector and D's zero-extended DstTile must differ before rename. M is fixed to one and every Shared binding is illegal.
 - Every common nonzero four-bit PE_MASK is legal; all four PEs complete cooperative Shared readiness while only selected PEs allocate and publish. Mask zero is a strict no-op before descriptor reads, faults, allocation, readiness checks, or lifetime effects.
 - B.DATR permits BType, matrix CCTRL via PadValueOrByteId, RMode, and Sat. Exactly one B.FPATR is mandatory and closes the conditional postprocess schema.
 - For init=1 forms CCTRL[1] must be zero. CCTRL[0]=1 selects raw accumulator-type D and forbids final-output post-processing and auxiliary outputs except legal CScale; CCTRL[1] is an ACC-only non-binding explicit-C cache-use or prefetch hint. Every successful form allocates and publishes D.
 
 ## State effects
 
-- Multiply the scaled matrix and vector and accumulate into the supplied Tile.
+- Seed the scaled matrix-vector product with C and publish the result in distinct D.
 - After complete preflight, execute TGEMV_MX_ACC with the operand bindings listed above; destination definedness changes only as specified by that handler.
 - For Local execution, publish D with A's CUBE_M16 or CUBE_M32 layout and final output dtype; Bias uses Local CUBE_N8; RowMaxIn/Out and GroupMaxOut use the resolved M layout; vector quant/PReLU parameters use Local CUBE_N8/U64; MX scales keep their operation-owned layouts.
 - C is snapshotted before multiplication and remains descriptor-and-payload unchanged after success or rejection.
 - Always publish D; CCTRL[0]=1 publishes raw accumulator-type D and may hint cache replacement, while ACC CCTRL[1]=1 may hint cache use or prefetch of explicit C. Hint handling is not architecturally observable.
+- Contraction and Bias, where applicable, follow PTO-CUBE-MATRIX-CONTRACTION-001.
+- MX primary scaling follows PTO-CUBE-MATRIX-SCALE-NUMERIC-001.
 
 ## Memory effects and ordering
 

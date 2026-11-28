@@ -172,7 +172,7 @@ Every encoded field value is assigned here, owned by another mnemonic, or reserv
 | B.IOR.RegSrc1 | per-PE private-GPR byte row stride |
 | B.DIM.LB0 | ordinary ValidCol or CUBE valid columns |
 | B.DIM.LB1 | ordinary ValidRow or CUBE valid rows |
-| B.DIM.LB2 | ordinary physical Col; forbidden for CUBE conversion |
+| B.DIM.LB2 | ordinary physical Col; effective one for Normal CUBE conversion |
 | B.IOT/B.IOS | Local or Shared source and participation mask |
 
 ## Decode
@@ -191,7 +191,7 @@ end;
 ```asm
 Local source: BSTART.TSTORE DataType; optional B.DATR Layout; optional B.DIM; optional B.IOR; exactly one terminating source B.IOT; BSTOP commits.
 Shared source: BSTART.TSTORE DataType; optional B.DATR/B.DIM/B.IOR; exactly one source B.IOS with any nonzero consumer PE_MASK; optional B.SUBVIEW selects an explicit per-PE source range; BSTOP commits.
-Local CUBE source: Function 1 encodes B.DATR Layout M322ND, M162ND, or N82ND with DataType=DTYPE_NONE; requires LB0=valid columns and LB1=valid rows, omits LB2, and uses one terminating source B.IOT.
+Local CUBE source: Function 1 encodes B.DATR Layout M322ND, M162ND, or N82ND with DataType=DTYPE_NONE; uses positive effective LB0=valid columns and LB1=valid rows and effective LB2=1 for Normal CUBE, and uses one terminating source B.IOT.
 ```
 
 ## Operation
@@ -237,6 +237,9 @@ end;
 - The completed block has exactly one source domain. Function 1 accepts one Local B.IOT or one Shared B.IOS. Shared PE_MASK selects participating consumer PEs and does not infer quarters or ranges; B.SUBVIEW carries explicit source geometry.
 - PE_MASK=0000 is a strict no-op before schema, descriptor, GPR, memory, fault, or source-consumption effects.
 - ValidCol and ValidRow are nonzero, ValidCol does not exceed physical Col, and the valid rectangle fits the persistent source descriptor.
+- Normal Local NORM stores the top-left ValidRow by ValidCol rectangle of a matching RowMajor source. Effective Col bounds ValidCol and derives the omitted dense GM byte stride independently of source physical pitch.
+- Atomic Local NORM uses effective Col=1 when LB2 is omitted and requires explicit LB2 matching a multi-column source. Atomic CUBE uses explicit positive LB0/LB1 and absent LB2 under PTO-TSTORE-STRIDED-ATOMIC-RED-001.
+- M322ND admits FP64, S64, and U64 under the #371 double-CELL storage contract. N82ND excludes U64.
 
 ## State effects
 

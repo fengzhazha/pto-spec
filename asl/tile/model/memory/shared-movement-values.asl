@@ -21,7 +21,24 @@ begin
         TileLogicalElementDefined(source, source_element));
 end;
 
-readonly func TMOVTileValidDefinedCount(tile: TileInfo) => integer {0..524288}
+readonly func CopySharedTilePackedRowSlack(
+    destination: TileInfo, source: TileInfo,
+    source_offset: PackedTileElementIndex) => TileInfo
+begin
+    if !TilePackedRowsHavePhysicalSlack(destination) then
+        return destination;
+    end;
+    var result = destination;
+    for row = 0 to destination.rows - 1 looplimit 65536 do
+        let index = TilePackedRowSlackIndex(destination,
+            row as integer {0..65535});
+        let source_index = (source_offset + index) as PackedTileElementIndex;
+        result = TMOVCopySharedTileElement(result, source, index, source_index);
+    end;
+    return result;
+end;
+
+readonly func SharedTileValidDefinedCount(tile: TileInfo) => integer {0..524288}
 begin
     var count: integer {0..524288} = 0;
     for row = 0 to tile.valid_rows - 1 looplimit 65536 do
@@ -56,15 +73,8 @@ begin
         let index = element as PackedTileElementIndex;
         result = TMOVCopySharedTileElement(result, shared_tile, index, index);
     end;
-    if TilePackedRowsHavePhysicalSlack(shared_tile) then
-        for row = 0 to shared_tile.rows - 1 looplimit 65536 do
-            let index = TilePackedRowSlackIndex(shared_tile,
-                row as integer {0..65535});
-            result = TMOVCopySharedTileElement(result, shared_tile, index,
-                index);
-        end;
-    end;
-    result.defined_valid_elements = TMOVTileValidDefinedCount(result);
+    result = CopySharedTilePackedRowSlack(result, shared_tile, 0);
+    result.defined_valid_elements = SharedTileValidDefinedCount(result);
     result.contents_defined = result.defined_valid_elements ==
         result.valid_rows * result.valid_columns;
     return result;
@@ -102,21 +112,14 @@ begin
                 result = TMOVCopySharedTileElement(result, source_tile, index,
                     index);
             end;
-            if TilePackedRowsHavePhysicalSlack(source_tile) then
-                for row = 0 to source_tile.rows - 1 looplimit 65536 do
-                    let index = TilePackedRowSlackIndex(source_tile,
-                        row as integer {0..65535});
-                    result = TMOVCopySharedTileElement(result, source_tile,
-                        index, index);
-                end;
-            end;
+            result = CopySharedTilePackedRowSlack(result, source_tile, 0);
             all_selected_contents_defined =
                 all_selected_contents_defined &&
-                TMOVTileValidDefinedCount(source_tile) ==
+                SharedTileValidDefinedCount(source_tile) ==
                     source_tile.valid_rows * source_tile.valid_columns;
         end;
     end;
-    result.defined_valid_elements = TMOVTileValidDefinedCount(result);
+    result.defined_valid_elements = SharedTileValidDefinedCount(result);
     result.contents_defined = all_selected_contents_defined &&
         result.defined_valid_elements ==
             result.valid_rows * result.valid_columns;

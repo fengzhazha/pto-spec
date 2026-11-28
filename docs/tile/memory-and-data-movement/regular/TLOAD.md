@@ -182,12 +182,10 @@ begin
 end;
 
 pure func TLOADCubeDimensionsLegal(
-    lb0_present: boolean, lb0: integer {0..65535},
-    lb1_present: boolean, lb1: integer {0..65535},
-    lb2_present: boolean) => boolean
+    lb0: integer {0..65535}, lb1: integer {0..65535},
+    lb2: integer {0..65535}) => boolean
 begin
-    return lb0_present && lb0 != 0 &&
-           lb1_present && lb1 != 0 && !lb2_present;
+    return lb0 != 0 && lb1 != 0 && lb2 == 1;
 end;
 ```
 <!-- GENERATED-ASL-END: operation -->
@@ -206,9 +204,9 @@ end;
 - The BSTART DataType accepts every assigned Tile DataType code and rejects 15, 21..23, and 29..31 before effects. Ordinary and Shared forms permit only Layout and require PadValue zero; Local CUBE codes 21 through 23 additionally permit all four PadValue encodings and require DTYPE_NONE while CMode, RMode, Sat, and Canonicalize retain zero meanings.
 - ValidCol and ValidRow are nonzero, ValidCol does not exceed physical Col, and the derived Rows and Col are powers of two large enough for the valid rectangle.
 - PE_MASK=0000 is a strict no-op before GPR reads, allocation, memory access, faults, load events, descriptor changes, or payload changes.
-- Ordinary forms require nonzero ValidCol and ValidRow, ValidCol not greater than physical Col, and power-of-two physical Rows and Col. CUBE forms require explicit nonzero LB0/LB1, absent LB2, and derive CELL geometry from Layout, dtype, and valid shape.
+- Ordinary forms require nonzero ValidCol and ValidRow, ValidCol not greater than physical Col, and power-of-two physical Rows and Col. CUBE forms require positive effective LB0/LB1, effective LB2=1, and derive CELL geometry from Layout, dtype, and valid shape.
 - Weight layouts 10 and 11 are accepted only by the specialized BSTART.TLOAD weight Shared schema; reserved KN codes 12 and 13 are not implemented. The exact three-source B.IOR, packed-field reservations, K/C0 alignment, row-major NK shape, and selected-PE equality checks are mandatory.
-- The existing explicit ND2M32/M322ND Local conversion forms admit FP64, S64 and U64 with 256 physical bytes per column under issue #371; ordinary and Shared form layout rules remain owned separately.
+- The ND2M32 and M322ND Local conversion forms admit FP64, S64, and U64 using the #371 double-CELL mapping. ND2N8 TLOAD also admits U64.
 
 ## State effects
 

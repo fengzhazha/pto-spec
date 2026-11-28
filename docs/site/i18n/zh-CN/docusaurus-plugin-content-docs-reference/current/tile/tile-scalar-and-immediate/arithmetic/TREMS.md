@@ -262,7 +262,7 @@ end;
 
 ## State effects
 
-- For each valid element compute source mod scalar in the selected element interpretation.
+- For each active valid element compute source mod scalar in the selected element interpretation. Floating values use the shared floor modulo profile PTO-TILE-FLOAT-MODULO-001 and contribute its numeric status.
 - Publish valid payload, selected padding definedness, numeric status where applicable, and destination descriptor atomically; the source persists and rejection has no architectural effect.
 
 ## Memory effects and ordering

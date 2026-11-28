@@ -231,6 +231,7 @@ end;
 - Apply the selected PadValue to physical destination coordinates outside the valid result rectangle.
 - Publish the complete renamed destination atomically after every element succeeds.
 - For CUBE_M32/M16 row expansion, splat the source-operation-typed BroadcastTile[r,BroadcastSlot] selected by B.DATR.RMode; RowMajor continues to use BroadcastTile[r,BroadcastSlot].
+- TF32, HF32, E4M3 and E5M2 steps use the result and flag rules of PTO-TILE-NARROW-ARITHMETIC-001.
 
 ## Memory effects and ordering
 

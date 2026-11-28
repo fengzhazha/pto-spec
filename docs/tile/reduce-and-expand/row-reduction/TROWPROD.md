@@ -213,6 +213,7 @@ end;
 - For each valid row, compute a typed increasing-column left fold from one using TMUL.
 - Write the operation-typed reduction value without widening integer arithmetic or reassociating the fold.
 - Apply the selected PadValue to physical destination coordinates outside the valid result rectangle, then publish the complete result atomically.
+- TF32, HF32, E4M3 and E5M2 steps use the result and flag rules of PTO-TILE-NARROW-ARITHMETIC-001.
 
 ## Memory effects and ordering
 

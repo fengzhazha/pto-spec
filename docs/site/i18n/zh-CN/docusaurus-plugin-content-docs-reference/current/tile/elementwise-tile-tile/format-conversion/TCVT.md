@@ -244,9 +244,13 @@ BSTOP
 pure func TCVTDataTypeLegal(
     data_type: TileDataType) => boolean
 begin
-    // Assigned identity is separate from TCVT pair legality. HiF4X2 remains
-    // an assigned Matrix/MX payload but is not a standalone TCVT type.
-    return data_type != TileDataType_HiF4X2;
+    return ReferenceCommonConversionTypeSupported(data_type) ||
+           TileDataTypeIsInteger(data_type) ||
+           data_type == TileDataType_E2M1X2 ||
+           data_type == TileDataType_E1M2X2 ||
+           data_type == TileDataType_E6M2 ||
+           data_type == TileDataType_RCPE6M2 ||
+           data_type == TileDataType_E8M0;
 end;
 
 pure func TCVTDestinationDataType(
@@ -290,8 +294,8 @@ end;
 ## Defaults and encoded zero
 
 - The BSTART DataType is SrcDataType. Omitted B.DATR or DTYPE_NONE inherits SrcDataType as DstDataType; an explicitly encoded DataType zero selects FP64.
-- LB0 is required and supplies ValidCol. Omitted LB1 selects ValidRow=1. Omitted LB2 selects Col=ValidCol. Every present dimension must be nonzero.
-- RMode zero selects RTZ for floating-to-integer conversion and RNE for every other conversion that requires rounding. For identical FP16, BF16, FP32, or FP64 operation types, an explicit nonzero accepted RMode selects round-to-integral; omitted B.DATR and present RMode zero retain ordinary conversion. Sat zero disables saturation and Canonicalize zero selects an ordinary public source.
+- LB0 is required and supplies ValidCol. Omitted LB1 selects ValidRow=1. Omitted LB2 selects Col=ValidCol for RowMajor. CUBE NORM requires effective LB2=1, supplied by omission or explicit one. Every present dimension must be nonzero.
+- RMode zero selects RTZ when the source operation type is floating and the destination operation type is integer, and RNE for every other conversion that requires rounding. For identical FP16, BF16, FP32, or FP64 operation types, an explicit nonzero accepted RMode selects round-to-integral; omitted B.DATR and present RMode zero retain ordinary conversion. Sat zero disables saturation and Canonicalize zero selects an ordinary public source.
 - Omitted B.DATR selects Layout=NORM and PadValue=Null. Explicit PadValue codes 00, 01, 10, and 11 select Zero, Max, Min, and Null.
 - For an E8M0 destination, RMode rounds the base-two exponent. Exact powers of two are exact; Sat selects finite endpoint clamp versus 0xFF for finite range overflow or underflow.
 
@@ -300,7 +304,7 @@ end;
 - TCVT is selected only by VEC Mode 0 Function 27 and has no standalone opcode.
 - Exactly one terminating Local B.IOT supplies one source and one newly allocated destination. B.IOR, B.IOS, a second source, and a second binding are illegal.
 - For ordinary layouts, source and destination have equal Row, Col, ValidRow, and ValidCol. For a CUBE_M16 or CUBE_M32 source, the destination preserves the same CUBE layout and ValidRow/ValidCol, while Row, Col, CELL count, capacity, and packing independently match the destination DataType.
-- TCVT legal pairs are profile-scoped: FP32/FP16/BF16 <-> E2M1X2/E1M2X2; FP16/BF16 <-> E6M2; RCPE6M2 -> FP16/BF16. No pair contains HiF4X2, and RCPE6M2 has no destination encoding. Reserved five-bit DataType codes reject before effects.
+- Legal operation type pairs are the common sixteen-format conversion domain, pairs of integer lane formats including S4X2/U4X2, FP32/FP16/BF16 <-> E2M1X2/E1M2X2, FP16/BF16 <-> E6M2, RCPE6M2 -> FP16/BF16, and the E8M0 pairs listed below. All other pairs and reserved five-bit DataType codes reject before effects.
 - Every assigned Layout code has executable indexing. The source descriptor matches the transform source layout and the destination descriptor matches its target layout; CUBE_M16 and CUBE_M32 conversions retain the source layout.
 - Canonicalize=1 is reserved-illegal before effects. CUBE_M16 and CUBE_M32 sources with Canonicalize=0 preserve the source layout while the destination independently derives its geometry from the destination DataType. An ordinary source requires Canonicalize=0.
 - Every active valid source coordinate is defined and contains a valid encoding; without an execution mask, every valid coordinate is active. Inactive source coordinates may be undefined and are not read or used to accumulate numeric status. Inactive destination coordinates follow the selected ExecutionMask MERGE/ZERO policy. PE_MASK=0000 is a strict no-op before schema, descriptor, allocation, or payload checks.

@@ -174,7 +174,7 @@ Every encoded field value is assigned here, owned by another mnemonic, or reserv
 | B.IOR.RegSrc1 | ordinary per-PE private-GPR byte row stride; weight-mode ShapeGPR packing Cin, Cout, KernelH, and KernelW |
 | B.DIM.LB0 | ordinary ValidCol or CUBE valid columns |
 | B.DIM.LB1 | ordinary ValidRow or CUBE valid rows |
-| B.DIM.LB2 | ordinary physical Col; forbidden for CUBE conversion |
+| B.DIM.LB2 | ordinary physical Col; effective one for Normal CUBE conversion |
 | B.IOT/B.IOS | Local or Shared destination, per-PE TSize, and participation mask |
 | B.IOR.RegSrc2 | weight-mode StartGPR packing NStart and KStart |
 
@@ -194,7 +194,7 @@ end;
 ```asm
 Local destination: BSTART.TLOAD DataType; optional B.DATR Layout; B.DIM supplies ValidCol, ValidRow, and physical Col; optional B.IOR supplies per-PE base and byte row stride; exactly one terminating destination B.IOT allocates the Local result; BSTOP commits.
 Shared destination: replace destination B.IOT with one destination B.IOS naming S0..S63, SizeCode, and PE_MASK. One participating issuer loads the complete parent; multiple issuers require B.ASSEMBLE with explicit writer ranges.
-Local CUBE destination: encode B.DATR Layout ND2M32, ND2M16, or ND2N8 with DataType=DTYPE_NONE; require LB0=valid columns and LB1=valid rows, omit LB2, and use one terminating destination B.IOT.
+Local CUBE destination: encode B.DATR Layout ND2M32, ND2M16, or ND2N8 with DataType=DTYPE_NONE; use positive effective LB0=valid columns and LB1=valid rows and effective LB2=1, and use one terminating destination B.IOT.
 Weight-mode Shared destination: explicit B.DATR OHWI2NK or OIHW2NK; LB0=ValidK, LB1=ValidN, LB2=TotalK; exactly one three-source B.IOR binds GMBase, ShapeGPR, StartGPR -> zero; singleton publication omits B.ASSEMBLE and multi-participant publication uses contiguous N-row B.ASSEMBLE ranges.
 ```
 
@@ -240,8 +240,9 @@ end;
 - Exactly one destination domain is used: a terminating destination B.IOT for Local or one destination B.IOS for Shared. Source Tile bindings and mixed Local/Shared destinations are illegal.
 - ValidCol and ValidRow must be nonzero and no greater than derived physical Col and Rows; Col and Rows are powers of two under the common Tile descriptor contract.
 - PE_MASK=0000 is a strict no-op before GPR reads, allocation, memory access, faults, or descriptor changes.
-- CUBE conversion accepts only Layout codes 21 through 23, requires explicit DTYPE_NONE, explicit nonzero LB0/LB1, absent LB2, one Local destination B.IOT, a supported non-64-bit non-HiF4X2 dtype, and no B.IOS.
+- CUBE conversion accepts only Layout codes 21 through 23, requires explicit DTYPE_NONE, positive effective LB0/LB1, effective LB2=1, one Local destination B.IOT, a supported transfer DataType excluding HiF4X2, and no B.IOS.
 - Weight mode accepts only OHWI2NK code 10 and OIHW2NK code 11, requires the exact fixed B.DATR fields, exactly one three-source B.IOR, equal participating-PE GMBase/ShapeGPR/StartGPR values, wide-checked Cin/Cout/kernel bounds, and aligned ValidK/KStart windows; codes 12 and 13 remain reserved for future KN forms.
+- ND2M32 admits FP64, S64, and U64 under the #371 double-CELL storage contract. ND2N8 also admits U64.
 
 ## State effects
 

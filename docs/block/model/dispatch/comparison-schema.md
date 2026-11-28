@@ -131,8 +131,7 @@ begin
                          tile.layout == TileLayout_RowMajor then
         valid_columns
     else
-        UInt(_BundleDimensions[[2]]) as integer {1..65535}
-    end;
+        UInt(_BundleDimensions[[2]]) as integer {1..65535};
     if tile.valid_rows != valid_rows ||
        tile.valid_columns != valid_columns then
         return FALSE;

@@ -436,6 +436,12 @@ begin
             TileElementwiseSourceContentsDefined(source);
     end;
     assert tile.allocated && source_contents_defined;
+    TSTOREFromValue(base_address, row_stride_bytes, source, tile);
+end;
+
+func TSTOREFromValue(base_address: Word, row_stride_bytes: Word,
+    source: TileIndex, tile: TileInfo)
+begin
     if TileLayoutIsCube(tile.layout) then
         assert TileCubeDescriptorLegal(tile);
     end;

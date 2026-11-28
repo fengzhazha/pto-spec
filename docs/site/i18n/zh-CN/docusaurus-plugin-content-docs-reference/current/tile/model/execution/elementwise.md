@@ -354,20 +354,6 @@ begin
     end;
 end;
 
-func TileProfileFloatingModulo(data_type: TileDataType,
-                                               left: Word, right: Word) => Word
-begin
-    let (result, -) = ReferenceTileFloatingModulo(data_type, left, right);
-    return result;
-end;
-
-func TileProfileFloatingModuloFlags(
-    data_type: TileDataType, left: Word, right: Word) => bits(5)
-begin
-    let (-, flags) = ReferenceTileFloatingModulo(data_type, left, right);
-    return flags;
-end;
-
 func TileProfileBinaryWithFlags(
     op: TileBinaryOperation,
     data_type: TileDataType,
@@ -397,9 +383,7 @@ begin
             result,
             if invalid then Zeros{5} + 1 else Zeros{5});
     elsif op == TileBinary_REM then
-        return (
-            TileProfileFloatingModulo(data_type, left, right),
-            TileProfileFloatingModuloFlags(data_type, left, right));
+        return ReferenceTileFloatingModulo(data_type, left, right);
     else
         let control = DefaultNumericExecutionControl();
         var operation: FloatingBinaryOperation;
@@ -410,6 +394,9 @@ begin
             when TileBinary_DIV => operation = FloatingBinary_DIV;
             when TileBinary_EXPDIF => unreachable;
             otherwise => unreachable;
+        end;
+        if TileNarrowArithmeticDataType(data_type) then
+            return ReferenceTileNarrowBinary(operation, data_type, left, right);
         end;
         return ScalarFPBinaryProfile(
             operation,
