@@ -61,7 +61,8 @@ begin
         (Zeros{PTO_XLEN} + (pe as integer {0..3}));
     let stop = ExecuteCommandInstruction(Zeros{64}, 16);
     assert stop == CommandExecution_Executed && _LastFault == Fault_None;
-    assert _Tiles[[32]].allocated && _Tiles[[32]].contents_defined;
+    assert _Tiles[[32]].allocated;
+    assert _Tiles[[32]].contents_defined;
     assert _Tiles[[32]].rows == 1 && _Tiles[[32]].columns == 128;
     for column = 0 to 127 looplimit 128 do
         assert ReadTileElement(32 as TileIndex, 0, column) ==
