@@ -429,8 +429,10 @@ begin
                         var per_pe_shared_tiles: CorePETileInfos;
                         for pe = 0 to PTO_MODEL_MEMORY_AGENTS - 1 do
                             let agent = pe as MemoryAgentId;
-                            per_pe_shared_tiles[[agent]] =
-                                MaterializeBundleSharedSubviewForPE(0, agent);
+                            if shared_mask[PTOPEMaskBitOfPEIdentity(agent)] == '1' then
+                                per_pe_shared_tiles[[agent]] =
+                                    MaterializeBundleSharedSubviewForPE(0, agent);
+                            end;
                         end;
                         result = TMOVSharedToLocalPerPEToValue(
                             target, per_pe_shared_tiles, shared_mask);
@@ -446,8 +448,10 @@ begin
                         var per_pe_shared_tiles: CorePETileInfos;
                         for pe = 0 to PTO_MODEL_MEMORY_AGENTS - 1 do
                             let agent = pe as MemoryAgentId;
-                            per_pe_shared_tiles[[agent]] =
-                                MaterializeBundleSharedSubviewForPE(0, agent);
+                            if shared_mask[PTOPEMaskBitOfPEIdentity(agent)] == '1' then
+                                per_pe_shared_tiles[[agent]] =
+                                    MaterializeBundleSharedSubviewForPE(0, agent);
+                            end;
                         end;
                         TMOVSharedToLocalPerPE(destination,
                             per_pe_shared_tiles, shared_mask);
