@@ -36,27 +36,11 @@ end;
 func TMOVSharedToLocal(destination: TileIndex, shared_tile_id: SharedTileID,
                        shared_tile: TileInfo, pe_mask: bits(4))
 begin
-    if pe_mask == Zeros{4} then return; end;
-    let destination_tile = _Tiles[[destination]];
-    assert destination_tile.capacity_bytes == shared_tile.capacity_bytes;
-    assert destination_tile.rows == shared_tile.rows &&
-           destination_tile.columns == shared_tile.columns &&
-           destination_tile.valid_rows == shared_tile.valid_rows &&
-           destination_tile.valid_columns == shared_tile.valid_columns &&
-           destination_tile.data_type == shared_tile.data_type &&
-           destination_tile.layout == shared_tile.layout;
-    // PE_MASK selects consumer PEs, not payload quarters. Every participating
-    // consumer observes the same complete published parent when no B.SUBVIEW
-    // narrows the source range.
-    for element = 0 to shared_tile.rows * shared_tile.columns - 1
-        looplimit 524288 do
-        _Tiles[[destination]] = TileInfoWithLogicalElement(
-            _Tiles[[destination]], element as PackedTileElementIndex,
-            ReadSharedTileWord(shared_tile_id,
-                element as PackedTileElementIndex));
-    end;
-    _Tiles[[destination]].contents_defined = TRUE;
-    MarkTileValidRegionDefined(destination);
+    let target = TileOutputValueTarget {
+        destination = destination, value = _Tiles[[destination]]
+    };
+    _Tiles[[destination]] = TMOVSharedToLocalToValue(
+        target, shared_tile_id, shared_tile, pe_mask);
 end;
 
 func TLOADShared(shared_tile_id: SharedTileID, base_addresses: CorePEWords,
@@ -316,41 +300,11 @@ func TMOVSharedToLocalPerPE(destination: TileIndex,
                            per_pe_tiles: CorePETileInfos,
                            pe_mask: bits(4))
 begin
-    if pe_mask == Zeros{4} then return; end;
-    // A real PE request may materialize all peers' eligible descriptors for
-    // preflight, but it writes only its own private Local bank. The contextless
-    // aggregate helper retains its established all-selected batch behavior.
-    var first_pe : integer {0..3} = 0;
-    var last_pe : integer {0..3} = 3;
-    if _CurrentPEContextValid then
-        first_pe = _CurrentMemoryAgent as integer {0..3};
-        last_pe = first_pe;
-    end;
-    for pe = first_pe to last_pe do
-        let agent = pe as MemoryAgentId;
-        if pe_mask[PTOPEMaskBitOfPEIdentity(agent)] == '1' then
-            let source_tile = per_pe_tiles[[agent]];
-            let destination_tile = _Tiles[[destination]];
-            assert source_tile.allocated && source_tile.contents_defined;
-            assert destination_tile.capacity_bytes == source_tile.capacity_bytes;
-            assert destination_tile.rows == source_tile.rows &&
-                   destination_tile.columns == source_tile.columns &&
-                   destination_tile.valid_rows == source_tile.valid_rows &&
-                   destination_tile.valid_columns == source_tile.valid_columns &&
-                   destination_tile.data_type == source_tile.data_type &&
-                   destination_tile.layout == source_tile.layout;
-            for element = 0 to source_tile.rows * source_tile.columns - 1
-                looplimit 524288 do
-                let value = TileReadLogicalElement(source_tile,
-                    element as PackedTileElementIndex);
-                _Tiles[[destination]] = TileInfoWithLogicalElement(
-                    _Tiles[[destination]],
-                    element as PackedTileElementIndex, value);
-            end;
-        end;
-    end;
-    _Tiles[[destination]].contents_defined = pe_mask == '1111';
-    if pe_mask == '1111' then MarkTileValidRegionDefined(destination); end;
+    let target = TileOutputValueTarget {
+        destination = destination, value = _Tiles[[destination]]
+    };
+    _Tiles[[destination]] = TMOVSharedToLocalPerPEToValue(
+        target, per_pe_tiles, pe_mask);
 end;
 
 func TSTORESharedPerPE(base_addresses: CorePEWords,
