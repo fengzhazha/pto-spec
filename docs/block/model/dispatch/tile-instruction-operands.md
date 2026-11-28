@@ -171,10 +171,14 @@ begin
             // Regular TLSU omission derives a byte pitch from the resolved
             // physical column count and transfer data type. TPREFETCH retains
             // its separately owned logical-element stride contract.
-            let columns = if TileOperationOfIndex(operation) ==
-                TileOperation_TSTORE then
+            let is_tstore = TileOperationOfIndex(operation) ==
+                TileOperation_TSTORE;
+            let columns = if is_tstore &&
+                CurrentBundleTileLayout() == TileLayout_RowMajor &&
+                _Tiles[[operands.source0]].layout == TileLayout_RowMajor then
                     BundleEffectiveTStoreColumns()
-                else BundleDestinationPhysicalColumns(FALSE, 0);
+                else BundleDestinationPhysicalColumns(
+                    is_tstore, operands.source0);
             operands.scalar0 = TileDenseRowBytes(
                 columns,
                 TileDataTypeFromEncoding(

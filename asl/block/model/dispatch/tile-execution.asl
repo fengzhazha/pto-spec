@@ -408,7 +408,9 @@ begin
     end;
     let operands = BundleTileInstructionOperands(operation);
     var status = TileExecution_Rejected;
-    if TileOperationOfIndex(operation) == TileOperation_TSTORE then
+    if TileOperationOfIndex(operation) == TileOperation_TSTORE &&
+       CurrentBundleTileLayout() == TileLayout_RowMajor &&
+       _Tiles[[operands.source0]].layout == TileLayout_RowMajor then
         if TileOperationRejectedByAcceptedApplicabilityRules(rules, operation) then
             SetFault(Fault_IllegalInstruction, ReadPC());
         elsif ExecuteBundleNormalLocalTSTORE(operands) then
