@@ -6,6 +6,10 @@
 // Local source to one renamed Local destination after exact shape and carrier-width preflight.
 // Shared INSERT, PUBLISH, BROADCAST, and EXTRACT modes MUST use the distinct
 // BSTART.TMOV schemas and MUST preserve the accepted publication rules.
+// Ordinary NORM Shared-to-Local extraction MUST copy physical padding as raw
+// bits while preserving each copied slot's definedness. Each participating
+// PE's Local result MUST be fully defined exactly when every element in its
+// own valid rectangle is defined.
 // Function-2 Local CUBE_M32/M16 to Shared ND MUST use B.DATR Layout M322ND or
 // M162ND with DataType=DTYPE_NONE, preserve raw bits/backing type, normalize
 // only valid logical coordinates, and use the existing explicit B.ASSEMBLE
