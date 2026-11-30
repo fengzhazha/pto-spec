@@ -56,7 +56,7 @@ This page is a generated reference view of the normative ASL unit.
 <!-- PTO-READER-BLOCK: scalar-model-dispatch-bru-boundaries role=boundaries -->
 ## 架构边界
 
-设置指令能否在当前指令束中执行，由顶层分派中的 `ScalarOperationApplicable` 更早检查。它要求存在活动的条件指令束体且其条件尚未设置；否则指令在设置指令执行之前引发 `Fault_BundleControl`；只保留顶层分派所做的指令束体进入转换。
+设置指令能否在当前指令束中执行，由顶层分派中的 `ScalarOperationApplicable` 更早检查。它要求存在活动的条件指令束体且其条件尚未设置；否则指令在设置指令产生运算效果之前引发 `Fault_BundleControl`。指令束体进入以及通常的指令尝试和陷阱进入效果仍可能发生。
 
 此处只有 `J` 和 `JR` 安装 TPC；其他 BRU 形式在成功后由顶层分派推进 TPC。
 

@@ -56,7 +56,7 @@ Design point: `SETRET` is written as a separate form with a fixed destination. T
 <!-- PTO-READER-BLOCK: scalar-model-dispatch-bru-boundaries role=boundaries -->
 ## Architectural boundaries
 
-Whether a setter is allowed in the current bundle is checked earlier, by `ScalarOperationApplicable` in top-level dispatch. It requires an active conditional bundle body whose condition is not yet set; otherwise the instruction raises `Fault_BundleControl` before the setter runs; only the body-entry transition made by top-level dispatch remains.
+Whether a setter is allowed in the current bundle is checked earlier, by `ScalarOperationApplicable` in top-level dispatch. It requires an active conditional bundle body whose condition is not yet set; otherwise the instruction raises `Fault_BundleControl` before the setter has operation effects. Body entry and the ordinary instruction-attempt and trap-entry effects can still occur.
 
 Only `J` and `JR` install TPC here; top-level dispatch advances TPC for every other BRU form after success.
 
