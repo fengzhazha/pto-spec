@@ -1247,7 +1247,8 @@
         "ADR-MEM-0009"
       ],
       "tests": [
-        "PTO-AVS-TILE-GM-ATOM-WIDTH-001"
+        "PTO-AVS-TILE-GM-ATOM-WIDTH-001",
+        "PTO-AVS-TILE-MODEL-MEMORY-GM-ATOM-RED-STATIC-001"
       ]
     },
     {
@@ -4919,7 +4920,8 @@
       ],
       "tests": [
         "PTO-AVS-TILE-MATRIX-CONTRACTION-001",
-        "PTO-AVS-TILE-MATRIX-EXACT-SCALE-001"
+        "PTO-AVS-TILE-MATRIX-EXACT-SCALE-001",
+        "PTO-AVS-TILE-MODEL-EXECUTION-MATRIX-SCALE-STATIC-001"
       ]
     },
     {
@@ -4981,7 +4983,8 @@
       ],
       "tests": [
         "PTO-AVS-BLOCK-TMATMULMX-HIF4-002",
-        "PTO-AVS-TILE-MATRIX-EXACT-SCALE-001"
+        "PTO-AVS-TILE-MATRIX-EXACT-SCALE-001",
+        "PTO-AVS-TILE-MODEL-EXECUTION-MATRIX-SCALE-STATIC-001"
       ]
     },
     {
@@ -21139,7 +21142,8 @@
         "ADR-TILE-0010"
       ],
       "tests": [
-        "PTO-AVS-TILE-ARG-REDUCTION-NAN-001"
+        "PTO-AVS-TILE-ARG-REDUCTION-NAN-001",
+        "PTO-AVS-TILE-MODEL-EXECUTION-REDUCTION-STATIC-001"
       ]
     },
     {
@@ -21240,6 +21244,7 @@
         "ADR-TILE-0008"
       ],
       "tests": [
+        "PTO-AVS-TILE-MODEL-NUMERIC-REFERENCE-CONVERSION-STATIC-001",
         "PTO-AVS-TILE-TREMS-FLOATING-PROFILE-002"
       ]
     },
@@ -21406,6 +21411,7 @@
         "ADR-TILE-0008"
       ],
       "tests": [
+        "PTO-AVS-TILE-MODEL-NUMERIC-REFERENCE-CONVERSION-STATIC-001",
         "PTO-AVS-TILE-NARROW-ARITHMETIC-001"
       ]
     },
@@ -28878,7 +28884,7 @@
     "tests/asl/tile/elementwise-tile-tile/logical/TCMP/tile-fault-tcmp-carrier-002.asl": "d53277982892429767f9c549948d69528a789aa4e305bb098b0a6a5a74d13f64",
     "tests/asl/tile/elementwise-tile-tile/logical/TCMP/tile-fault-tcmp-schema-001.asl": "b45d61337b9dcafc4bae0c49ef6e482fbaad27368120de0e4873c0f1357b42df",
     "tests/asl/tile/elementwise-tile-tile/logical/TCMP/tile-state-tcmp-padding-001.asl": "cc5964e1ca1bfa73c25b77b5584146be6145089619c19792d6be637132f51940",
-    "tests/asl/tile/elementwise-tile-tile/logical/TCMP/tile-static-tcmp-contract-001.asl": "a699be9df507f9ca3feb12a9847acdbf1fa3aa474a3e1fd06019a397d0e97f33",
+    "tests/asl/tile/elementwise-tile-tile/logical/TCMP/tile-static-tcmp-contract-001.asl": "27d1c2ded5f3151ad9465aa59eaa1d04dbd5fdaef1a23834852883d5acef3263",
     "tests/asl/tile/elementwise-tile-tile/logical/TNEG/tile-bound-tneg-datr-001.asl": "3bdba6b96e4e762584fa4356dc6736c7b64ceb2b6ff237b676e9255e81f4971b",
     "tests/asl/tile/elementwise-tile-tile/logical/TNEG/tile-bound-tneg-defined-001.asl": "e4d44fbd810a8ad9eef8af7420dae0ecb4d0a307f764a63466c87a7738e32bbb",
     "tests/asl/tile/elementwise-tile-tile/logical/TNEG/tile-bound-tneg-encoding-001.asl": "6ccfbb150d9e593b75ae0a2f08122ab50600c55faccd5b64ff060a71ee619b74",
@@ -29228,7 +29234,7 @@
     "tests/asl/tile/model/execution/matrix-quantization/tile-static-matrix-quantization-contract-001.asl": "600738fe6374ad58d9f26c57eba33a563896ac5f41d474e4e9cd37006262b337",
     "tests/asl/tile/model/execution/matrix-scale/tile-exec-matrix-contraction-001.asl": "42d3bd4e8052791d8590c24d56ecfe9c69671a877606ffc65d8cc4777284e593",
     "tests/asl/tile/model/execution/matrix-scale/tile-exec-matrix-exact-scale-001.asl": "2242afae954334f1b965263c87af67e3cc7eeef8dea7b1f3a9ed19c6eb45633e",
-    "tests/asl/tile/model/execution/matrix-scale/tile-static-matrix-scale-contract-001.asl": "079cb1f309f662b90261b4e711aee6aecb7bf45ca1fa7aaca078001dda113ced",
+    "tests/asl/tile/model/execution/matrix-scale/tile-static-matrix-scale-contract-001.asl": "461b38d86622fa97fb6f8631478e738d68ae05ab4b4692d290b2a076c7f02ef4",
     "tests/asl/tile/model/execution/minmax/tile-static-minmax-contract-001.asl": "af1837edf97f1aa102ee5dca492209d2f5f6d5f911dbc465542495af691f097b",
     "tests/asl/tile/model/execution/postprocess/tile-atomic-postprocess-rollback-003.asl": "b723c353dce802767f65df801a630627305cbf2043c5a8cbd1807169ccb83fd7",
     "tests/asl/tile/model/execution/postprocess/tile-exec-postprocess-aux-001.asl": "8a4dbe166019b9f652bfdb126a688a508bdd20fe7d979aa4fff0eda1c75b2da9",
@@ -29252,7 +29258,7 @@
     "tests/asl/tile/model/execution/reduction/tile-exec-reduction-cube-001.asl": "c5ab7ea21e57f5f516b681d19435e9206b15614ca573b65c4de1f9dd7c6c4deb",
     "tests/asl/tile/model/execution/reduction/tile-exec-reduction-operations-001.asl": "8f902ebed5065d77fdd7415582203eb67551e666ca9b962847e6d9c0ca3ef533",
     "tests/asl/tile/model/execution/reduction/tile-exec-reduction-rowmajor-regression-004.asl": "00fc0a3b4e59d28cd4bc6e1e0727a3a8fb350aab2782765bac99fbcd0d09ee19",
-    "tests/asl/tile/model/execution/reduction/tile-static-reduction-contract-001.asl": "d6109f1e42ea97f94349340a1e5bd2742ad4c5bff5442e41710f6eda2f504f87",
+    "tests/asl/tile/model/execution/reduction/tile-static-reduction-contract-001.asl": "5f4a03bfab649e5af58bd8652ba5cc1b1420c7b4de2591b7200b278eded58a32",
     "tests/asl/tile/model/execution/unary/tile-bound-unary-sfu-owner-domain-002.asl": "faeb01cc89718cc7878ba8198dea00f39632dad2480dba8a29d8f9ba8d153811",
     "tests/asl/tile/model/execution/unary/tile-static-unary-contract-001.asl": "317d4cecb38d480e77ff4063b385bbfd3dd453be65e2f7533e56ff1d7cbc7b0c",
     "tests/asl/tile/model/legality/allocation-capacity/tile-bound-legality-001.asl": "0eaad84f8fff85160bc13a50f1dc70e0536d63930a32f1120bb0f8d12f53578f",
@@ -29338,7 +29344,7 @@
     "tests/asl/tile/model/memory/gm-atom-red/tile-exec-gm-add-fp32-001.asl": "5eb01c6dd3e8627d7542054b72a29381bde33da0740aa7c39b87c71cfc25ead2",
     "tests/asl/tile/model/memory/gm-atom-red/tile-exec-gm-add-fp64-001.asl": "90694db025b00d345c25c3ea0dc633728368d87f2c9346b869ef20a3ba0c0ee1",
     "tests/asl/tile/model/memory/gm-atom-red/tile-exec-gm-atom-width-001.asl": "a8985e1065289fa4a453d0356a8c1cf6c0ffb7314e1eeee18dfca76c4c325a20",
-    "tests/asl/tile/model/memory/gm-atom-red/tile-static-gm-atom-red-contract-001.asl": "955ab041b1193df8664a437e09f0043b3e1833fd2024e0b77446c9984fd45325",
+    "tests/asl/tile/model/memory/gm-atom-red/tile-static-gm-atom-red-contract-001.asl": "557efc07bdce3e6668ddf6f3eaa808959b6784f2bbac052a3c8620189e06962d",
     "tests/asl/tile/model/memory/gm-obligation-progress/tile-state-gm-obligation-progress-lifetime-001.asl": "50c8060718be14e1103b446158e7a0e79ea256d485292c150a2559f0d49808a9",
     "tests/asl/tile/model/memory/gm-obligation-progress/tile-static-gm-obligation-progress-contract-001.asl": "70b4caa20dbc422fc92dc30229b62b0fdfb74f61aa9f0ccb99a048e3adc7cf30",
     "tests/asl/tile/model/memory/load-store/tile-bound-tload-cube-widths-003.asl": "f98cef0232d9a837f4cf935b9b42f7149710f80c8d18203a085aea6c52bb5623",
@@ -29382,7 +29388,7 @@
     "tests/asl/tile/model/numeric/reference-conversion/tile-exec-reference-floating-modulo-004.asl": "f71d230ec120d018b30c570ae71b406930985128464a37fc8dbeeb0efbdbb6ad",
     "tests/asl/tile/model/numeric/reference-conversion/tile-exec-reference-local64-numeric-006.asl": "3c2702d1e957f4d76bd4a0ab67d0c0ee80a1891a9b48402d7ade7737cfefc163",
     "tests/asl/tile/model/numeric/reference-conversion/tile-exec-reference-tile-unary-005.asl": "cd14358abdcdc581576cfebd5dfd7d808f7b19d7a33f45fdefcf211375926906",
-    "tests/asl/tile/model/numeric/reference-conversion/tile-static-reference-conversion-contract-001.asl": "fb9cec38407f8dea3b4338b42cc48b267a89b07515dc089ea98795ddf5dc986f",
+    "tests/asl/tile/model/numeric/reference-conversion/tile-static-reference-conversion-contract-001.asl": "93e68ee04062a7b5daadd8974b0f2dbdf39a7b32c63674576c4a69ec9ebf8ef8",
     "tests/asl/tile/model/numeric/reference-fixed-binary/tile-exec-reference-conversion-local64-001.asl": "3f2dddab33d00525a2556d860538180020232e7c55b5d884ffb7325a430f8e76",
     "tests/asl/tile/model/numeric/reference-fixed-binary/tile-static-reference-fixed-binary-contract-001.asl": "6b0b9f083004361b1369188ec102e821e9db018bfd888dd40a608e875d27fc29",
     "tests/asl/tile/model/numeric/rounding/tile-static-rounding-contract-001.asl": "c2a44f4bcb796eb238866220fdd32cb52e6fe15ffb282e4ea0af7978f4a362b7",
@@ -29566,7 +29572,7 @@
     "tests/asl/tile/tile-scalar-and-immediate/logical/TCMPS/tile-exec-tcmps-packed-001.asl": "04881e67b1e22910421dff15458fca504fb02331f101950cd03307ab4eded7c4",
     "tests/asl/tile/tile-scalar-and-immediate/logical/TCMPS/tile-fault-tcmps-carrier-005.asl": "ac4ef84cc56f1c8cb9ff46d54c4896457bc3a1bd604d83b3d239abdd2c48708f",
     "tests/asl/tile/tile-scalar-and-immediate/logical/TCMPS/tile-fault-tcmps-cellreg-schema-001.asl": "d2afb6bb9cb5a5ae0210b27c890d74b8a55bc9fcd630a46fa650d61ea13a6841",
-    "tests/asl/tile/tile-scalar-and-immediate/logical/TCMPS/tile-static-tcmps-contract-001.asl": "38f0204af8cbc400b7993aeb83d488495643d320e4cfb56aed04d33f3443b9a7",
+    "tests/asl/tile/tile-scalar-and-immediate/logical/TCMPS/tile-static-tcmps-contract-001.asl": "ccd0640a92d0da42f86ca8ba129d7f5034dc5701511d6e4c3843f7a72fbdf1dd",
     "tests/asl/tile/tile-scalar-and-immediate/logical/TORS/tile-bound-tors-types-001.asl": "e61f251503ab0fc7847c5571a15fe9b6385030a4f8386c8b4d3398c42f8cac27",
     "tests/asl/tile/tile-scalar-and-immediate/logical/TORS/tile-exec-tors-bits-001.asl": "151b9b19d2918a097522afb2d4a3084692427b032029ec7fd53bc72c9a97404a",
     "tests/asl/tile/tile-scalar-and-immediate/logical/TORS/tile-static-tors-contract-001.asl": "40b8ad169b3c10d2ea6127f24d5c125072b20fe265cbd622fe64c9de89093421",
@@ -69777,8 +69783,11 @@
       "id": "PTO-AVS-TILE-MODEL-EXECUTION-MATRIX-SCALE-STATIC-001",
       "kind": "static-invariant",
       "path": "tests/asl/tile/model/execution/matrix-scale/tile-static-matrix-scale-contract-001.asl",
-      "requirements": [],
-      "sha256": "079cb1f309f662b90261b4e711aee6aecb7bf45ca1fa7aaca078001dda113ced",
+      "requirements": [
+        "PTO-CUBE-MATRIX-CONTRACTION-001",
+        "PTO-CUBE-MATRIX-SCALE-NUMERIC-001"
+      ],
+      "sha256": "461b38d86622fa97fb6f8631478e738d68ae05ab4b4692d290b2a076c7f02ef4",
       "source": "asl/tile/model/execution/matrix-scale.asl"
     },
     {
@@ -69855,8 +69864,10 @@
       "id": "PTO-AVS-TILE-MODEL-EXECUTION-REDUCTION-STATIC-001",
       "kind": "static-invariant",
       "path": "tests/asl/tile/model/execution/reduction/tile-static-reduction-contract-001.asl",
-      "requirements": [],
-      "sha256": "d6109f1e42ea97f94349340a1e5bd2742ad4c5bff5442e41710f6eda2f504f87",
+      "requirements": [
+        "PTO-TILE-ARG-REDUCTION-NAN-001"
+      ],
+      "sha256": "5f4a03bfab649e5af58bd8652ba5cc1b1420c7b4de2591b7200b278eded58a32",
       "source": "asl/tile/model/execution/reduction.asl"
     },
     {
@@ -70115,12 +70126,13 @@
         "PTO-ATOM-RED-BODY-SCHEMA-001",
         "PTO-ATOM-RED-TYPE-LEGALITY-001",
         "PTO-ATOM-RED-INC-DEC-SEMANTICS-001",
+        "PTO-ATOM-RED-MIN-MAX-SEMANTICS-001",
         "PTO-ATOM-RED-POPC-SEMANTICS-001",
         "PTO-ATOM-RED-ORDERING-001",
         "PTO-ATOM-RED-FAULTS-001",
         "PTO-GM-FLOATING-ADD-NUMERIC-001"
       ],
-      "sha256": "955ab041b1193df8664a437e09f0043b3e1833fd2024e0b77446c9984fd45325",
+      "sha256": "557efc07bdce3e6668ddf6f3eaa808959b6784f2bbac052a3c8620189e06962d",
       "source": "asl/tile/model/memory/gm-atom-red.asl"
     },
     {
@@ -70242,9 +70254,11 @@
       "kind": "static-invariant",
       "path": "tests/asl/tile/model/numeric/reference-conversion/tile-static-reference-conversion-contract-001.asl",
       "requirements": [
-        "PTO-COMMON-CONVERSION-001"
+        "PTO-COMMON-CONVERSION-001",
+        "PTO-TILE-FLOAT-MODULO-001",
+        "PTO-TILE-NARROW-ARITHMETIC-001"
       ],
-      "sha256": "fb9cec38407f8dea3b4338b42cc48b267a89b07515dc089ea98795ddf5dc986f",
+      "sha256": "93e68ee04062a7b5daadd8974b0f2dbdf39a7b32c63674576c4a69ec9ebf8ef8",
       "source": "asl/tile/model/numeric/reference-conversion.asl"
     },
     {
@@ -71557,7 +71571,7 @@
       "requirements": [
         "PTO-INST-TILE-TCMP"
       ],
-      "sha256": "a699be9df507f9ca3feb12a9847acdbf1fa3aa474a3e1fd06019a397d0e97f33",
+      "sha256": "27d1c2ded5f3151ad9465aa59eaa1d04dbd5fdaef1a23834852883d5acef3263",
       "source": "asl/tile/elementwise-tile-tile/logical/TCMP.asl"
     },
     {
@@ -71692,7 +71706,7 @@
       "requirements": [
         "PTO-INST-TILE-TCMPS"
       ],
-      "sha256": "38f0204af8cbc400b7993aeb83d488495643d320e4cfb56aed04d33f3443b9a7",
+      "sha256": "ccd0640a92d0da42f86ca8ba129d7f5034dc5701511d6e4c3843f7a72fbdf1dd",
       "source": "asl/tile/tile-scalar-and-immediate/logical/TCMPS.asl"
     },
     {
