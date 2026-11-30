@@ -1,0 +1,42 @@
+---
+id: PTO-SCALAR-FEXP
+baseline_commit: a89a53d48f5708328be609fe2e6296ac8bdb4bc2
+status: RECONCILED
+---
+
+## Decode
+
+```asl
+let d = UInt(RegDst);
+let n = UInt(SrcL);
+let t = if SrcType == '00' then FP64 else FP32;
+// Shared Decode admits SrcType '00' and '01'.
+let width = if t == FP64 then 64 else 32;
+```
+
+## Operation
+
+```asl
+let source = Reg5[n];
+let (result, flags) = FPExp(t, FPRounding(), source[width-1:0]);
+
+RaiseFPFlags(flags);
+Reg5[d] = ZeroExtend{PTO_XLEN}(result);
+```
+
+## Internal reconciliation
+
+<!-- NOT FOR MANUAL -->
+- [Mnemonic owner](../../../asl/scalar/fsu/FEXP.asl) — encoding fields and accepted contract.
+- [Decoder generator](../../../scripts/generate-asl-decoders) — `DecodeScalarForm`, `DecodeScalarOperandRaw`, `ScalarFormOperandsLegal`, and `ScalarRegisterOperandsLegal`.
+- [top-level.asl](../../../asl/scalar/model/dispatch/top-level.asl) — `ExecuteScalarInstructionCore`
+- [fsu.asl](../../../asl/scalar/model/dispatch/fsu.asl) — `ExecuteDecodedFSUForm → ExecuteDecodedFPUnary`
+- [operands.asl](../../../asl/scalar/model/types/operands.asl) — `ScalarSourceSelectorLegal`, `ReadReg5`, `WriteReg5`
+- [scalar-fp.asl](../../../asl/scalar/model/fsu/scalar-fp.asl) — `ScalarFPUnaryProfile`
+- [reference-scalar-fp-specials.asl](../../../asl/scalar/model/fsu/reference-scalar-fp-specials.asl) — `ReferenceScalarFPUnarySpecial`, `ReferenceScalarFPUnaryProfile`
+- [arithmetic.asl](../../../asl/scalar/model/fsu/arithmetic.asl) — `FloatingUnary`, `FloatingExponential`
+- [reference-quantization.asl](../../../asl/scalar/model/fsu/reference-quantization.asl) — `ReferenceScalarFPFiniteEncoding`
+- [numeric-status.asl](../../../asl/arch/state/numeric-status.asl) — `RecordNumericStatusFlags`
+- [Canonical AVS witness](../../../tests/asl/scalar/fsu/FEXP/scalar-decode-fexp-canonical-001.asl), [AVS values](../../../tests/asl/scalar/fsu/FEXP/scalar-bound-fexp-values-001.asl), [AVS flags](../../../tests/asl/scalar/fsu/FEXP/scalar-state-fexp-flags-001.asl), [AVS round](../../../tests/asl/scalar/fsu/FEXP/scalar-bound-fexp-round-001.asl)
+
+For finite input the reference sums the terms through degree 18 of the Taylor polynomial at the input, then packs with active rounding. Positive infinity stays positive infinity and negative infinity gives +0. Any NaN yields canonical quiet NaN and NV for a signaling input. Type legality and encoded-source readiness precede operand reads. Numeric flags merge before Reg5 publication even when the destination discards.
