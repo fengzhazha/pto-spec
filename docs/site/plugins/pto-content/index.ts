@@ -36,6 +36,7 @@ import type {
   PtoReaderNode,
   PtoSearchData,
   PtoSearchEntry,
+  PtoSystemRegister,
   PtoTestEvidence,
   PtoUnitEncoding,
   PtoUnitWorkbenchData,
@@ -2921,6 +2922,7 @@ function searchData(
   traceability: TraceabilityData,
   adrIndex: AdrIndexData,
   requirementSources: Map<string, RequirementSourceIdentity>,
+  registerReference: {data: PtoUnitWorkbenchData; route: string},
 ): PtoSearchData {
   const chinese = context.i18n.currentLocale === 'zh-CN';
   const entries = new Map<string, PtoSearchEntry>();
@@ -3009,7 +3011,20 @@ function searchData(
     });
   }
 
-  const kindOrder = {adr: 0, ndf: 1, asl: 2, avs: 3} as const;
+  for (const register of registerReference.data.systemRegisters ?? []) {
+    addEntry({
+      id: `register-${register.name}`,
+      label: register.name,
+      kind: 'register',
+      path: registerReference.data.source.path,
+      url: `${localizedRoute(context, registerReference.route)}#register-${register.name}`,
+      surface: 'arch',
+      keywords: ['system register', '系统寄存器', register.scope,
+        register.scope === 'base' ? register.address : register.low_index],
+    });
+  }
+
+  const kindOrder = {adr: 0, ndf: 1, asl: 2, avs: 3, register: 4} as const;
   return {
     release,
     entries: [...entries.values()].sort(
@@ -3159,6 +3174,11 @@ export default function ptoContentPlugin(context: LoadContext): Plugin<LoadedPto
       if (tload === undefined || unitRoute(tload) !== TLOAD_ROUTE) {
         fail(`TLOAD route must remain ${TLOAD_ROUTE}`);
       }
+      const registerReference = units.find(({data}) => data.unit.id === 'PTO-ARCH-DATA-TYPES-SYSTEM-REGISTERS');
+      if (registerReference === undefined) fail('missing system register reference unit');
+      registerReference.data.systemRegisters = readJson<{registers: PtoSystemRegister[]}>(
+        root, 'spec/catalog/system-registers.json',
+      ).registers;
       const instructionIndex = instructionIndexData(context, release, units);
       const commandRoutes = new Map(instructionIndex.entries
         .filter((entry) => entry.surface === 'block')
@@ -3220,6 +3240,7 @@ export default function ptoContentPlugin(context: LoadContext): Plugin<LoadedPto
           traceability,
           adrIndex,
           requirementSources,
+          registerReference,
         ),
         ndfIndexPages: ndfIndexPages(graph),
       };

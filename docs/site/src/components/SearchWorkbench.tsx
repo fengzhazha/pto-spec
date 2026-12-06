@@ -14,6 +14,7 @@ const kindLabels: Record<SearchKind, string> = {
   ndf: 'NDF clauses',
   avs: 'AVS evidence',
   adr: 'ADRs',
+  register: 'System registers',
 };
 
 const surfaceLabels: Record<SearchSurface, string> = {
@@ -72,7 +73,7 @@ export default function SearchWorkbench({search}: {search: PtoSearchData}): Reac
   return (
     <section className={styles.section} aria-labelledby="search-workbench-heading">
       <h2 id="search-workbench-heading">Search released identities</h2>
-      <p>Search the build-generated release index by mnemonic, NDF identity, ASL unit, AVS test, ADR, engine, family, or exact source path.</p>
+      <p>Search the build-generated release index by mnemonic, register name, NDF identity, ASL unit, AVS test, ADR, engine, family, or exact source path.</p>
       <form className={styles.searchForm} action={searchPath} method="get" role="search">
         <label htmlFor="spec-search-query">Identity, mnemonic, or source path</label>
         <div className={styles.searchRow}>
@@ -120,7 +121,7 @@ export default function SearchWorkbench({search}: {search: PtoSearchData}): Reac
                     <p>{entry.path}</p>
                   </div>
                   <div className={styles.resultActions}>
-                    <ResultLink url={entry.url}>{entry.kind === 'asl' && entry.label === 'TLOAD' ? 'Open workbench' : 'Open exact source'} ↗</ResultLink>
+                    <ResultLink url={entry.url}>{entry.kind === 'register' ? 'Open register index' : entry.kind === 'asl' && entry.label === 'TLOAD' ? 'Open workbench' : 'Open exact source'} ↗</ResultLink>
                     {entry.kind === 'ndf' && <Link to={`${ndfExplorerPath}?q=${encodeURIComponent(entry.id)}`}>Explore relationships →</Link>}
                   </div>
                 </li>

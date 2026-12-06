@@ -169,6 +169,7 @@ function AssemblyForms({unitData, chinese, manual}: {unitData: PtoUnitWorkbenchD
   const contract = record(metadata.contract);
   const canonical = strings(contract.canonical_assembly);
   const assembly = canonical.length > 0 ? canonical : strings(metadata.assembly);
+  const aliases = strings(contract.assembly_aliases);
   const block = strings(metadata.block).filter((line) => !line.startsWith('#'));
   const macroForms = manual?.tile?.macros ?? [];
   const macroAssembly = macroForms.length > 0 && (
@@ -220,6 +221,14 @@ function AssemblyForms({unitData, chinese, manual}: {unitData: PtoUnitWorkbenchD
           )}
           {assembly.map((form) => <InstructionText key={form} value={form} symbols={unitData.assemblerSymbols} />)}
         </div>
+        {aliases.length > 0 && (
+          <>
+            <h3>{chinese ? '汇编输入别名' : 'Assembler input aliases'}</h3>
+            <div className={styles.assemblyForms}>
+              {aliases.map((form) => <InstructionText key={form} value={form} symbols={unitData.assemblerSymbols} />)}
+            </div>
+          </>
+        )}
         {macroForms.length > 0 && unitData.highLevelAssembly !== null && (
           <details className={styles.legacyAssembly}>
             <summary>{chinese ? '高层操作数到 owning ASL 的映射' : 'High Level Assembly operand mapping'}</summary>
