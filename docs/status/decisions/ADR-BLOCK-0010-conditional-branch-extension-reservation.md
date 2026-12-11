@@ -19,7 +19,7 @@
     "0.58.2"
   ],
   "affected_ndf": [
-    "PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001"
+    "PTO-ARCH-ENCODING-OWNERSHIP-001"
   ],
   "affected_units": [
     "PTO-ARCH-OVERVIEW-ENCODING-OWNERSHIP"
@@ -38,6 +38,11 @@
 }
 ---
 # ADR-BLOCK-0010: conditional branch extension reservation
+
+> Scoped supersession: the `B.EQ` through `B.NZ` reservation in this record is
+> released by the implementation tracked in #467. The former extents are no
+> longer collision-protected. The `PTO-ARCH-ENCODING-OWNERSHIP-001` clause now
+> owns the current status; the decision text below is historical.
 
 - Scope: `B.EQ`, `B.NE`, `B.LT`, `B.GE`, `B.LTU`, `B.GEU`, `B.Z`, `B.NZ`
 - Requirement: PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001

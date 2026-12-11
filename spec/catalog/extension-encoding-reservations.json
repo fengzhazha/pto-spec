@@ -1,7 +1,7 @@
 {
   "isa": "PTO Instruction Set Architecture",
   "release": "0.59.1",
-  "reservation_count": 55,
+  "reservation_count": 43,
   "reservations": [
     {
       "encoding": [
@@ -334,9 +334,9 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             }
           ],
           "signedness": "signed",
@@ -347,9 +347,9 @@
           "pieces": [
             {
               "instruction_lsb": 38,
+              "part_index": 1,
               "value_lsb": 0,
-              "width": 5,
-              "part_index": 1
+              "width": 5
             }
           ],
           "signedness": "unsigned",
@@ -376,15 +376,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -411,15 +411,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -446,15 +446,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -481,15 +481,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -516,15 +516,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -551,15 +551,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -586,15 +586,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -621,15 +621,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -656,15 +656,15 @@
           "pieces": [
             {
               "instruction_lsb": 31,
+              "part_index": 0,
               "value_lsb": 1,
-              "width": 17,
-              "part_index": 0
+              "width": 17
             },
             {
               "instruction_lsb": 4,
+              "part_index": 0,
               "value_lsb": 18,
-              "width": 12,
-              "part_index": 0
+              "width": 12
             }
           ],
           "signedness": "signed",
@@ -697,15 +697,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -738,15 +738,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -779,15 +779,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -820,15 +820,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -861,15 +861,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -902,15 +902,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -943,15 +943,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -984,15 +984,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -1025,15 +1025,15 @@
           "pieces": [
             {
               "instruction_lsb": 7,
+              "part_index": 0,
               "value_lsb": 0,
-              "width": 25,
-              "part_index": 0
+              "width": 25
             },
             {
               "instruction_lsb": 47,
+              "part_index": 1,
               "value_lsb": 25,
-              "width": 17,
-              "part_index": 1
+              "width": 17
             }
           ],
           "signedness": "signed",
@@ -1043,414 +1043,6 @@
       "length_bits": 64,
       "mnemonic": "L.BSTART.SYS.FALL",
       "owner": "PTO reserved two-level extended BSTART space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00000027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.EQ",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00001027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.NE",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00002027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.LT",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00003027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.GE",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00004027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.LTU",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00005027",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "SrcR",
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined",
-          "width": 5
-        },
-        {
-          "name": "simm12",
-          "pieces": [
-            {
-              "instruction_lsb": 25,
-              "value_lsb": 0,
-              "width": 7
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 7,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 12
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.GEU",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00001037",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "simm22",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 17
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 17,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 22
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.Z",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
-      "status": "reserved-in-pto"
-    },
-    {
-      "encoding": [
-        {
-          "index": 0,
-          "mask": "0x0000707f",
-          "match": "0x00002037",
-          "width_bits": 32
-        }
-      ],
-      "fields": [
-        {
-          "name": "simm22",
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 17
-            },
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 17,
-              "width": 5
-            }
-          ],
-          "signedness": "signed",
-          "width": 22
-        }
-      ],
-      "length_bits": 32,
-      "mnemonic": "B.NZ",
-      "owner": "PTO reserved two-level block-body conditional branch extension space",
       "status": "reserved-in-pto"
     },
     {
@@ -1544,204 +1136,17 @@
       "status": "reserved-in-pto"
     },
     {
-      "mnemonic": "DMA.FREE.L",
-      "length_bits": 32,
       "encoding": [
         {
           "index": 0,
-          "width_bits": 32,
-          "mask": "0xfff07fff",
-          "match": "0x0600700b"
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        }
-      ],
-      "owner": "PTO encoding-only DMA resource reservation; not implemented",
-      "status": "reserved-in-pto"
-    },
-    {
-      "mnemonic": "DMA.FREE.S",
-      "length_bits": 32,
-      "encoding": [
-        {
-          "index": 0,
-          "width_bits": 32,
-          "mask": "0xfff07fff",
-          "match": "0x0400700b"
-        }
-      ],
-      "fields": [
-        {
-          "name": "SrcL",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        }
-      ],
-      "owner": "PTO encoding-only DMA resource reservation; not implemented",
-      "status": "reserved-in-pto"
-    },
-    {
-      "mnemonic": "MCOPY.DL",
-      "length_bits": 32,
-      "encoding": [
-        {
-          "index": 0,
-          "width_bits": 32,
-          "mask": "0x0600707f",
-          "match": "0x06001031"
-        }
-      ],
-      "fields": [
-        {
-          "name": "RegDst",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc0",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc1",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc2",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 27,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        }
-      ],
-      "owner": "PTO encoding-only DMA resource reservation; not implemented",
-      "status": "reserved-in-pto"
-    },
-    {
-      "mnemonic": "MCOPY.DS",
-      "length_bits": 32,
-      "encoding": [
-        {
-          "index": 0,
-          "width_bits": 32,
-          "mask": "0x0600707f",
-          "match": "0x02001031"
-        }
-      ],
-      "fields": [
-        {
-          "name": "RegDst",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 7,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc0",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 15,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc1",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 20,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        },
-        {
-          "name": "RegSrc2",
-          "width": 5,
-          "pieces": [
-            {
-              "instruction_lsb": 27,
-              "value_lsb": 0,
-              "width": 5
-            }
-          ],
-          "signedness": "encoding-defined"
-        }
-      ],
-      "owner": "PTO encoding-only DMA resource reservation; not implemented",
-      "status": "reserved-in-pto"
-    },
-    {
-      "mnemonic": "J",
-      "length_bits": 32,
-      "encoding": [
-        {
-          "index": 0,
-          "width_bits": 32,
           "mask": "0x0000707f",
-          "match": "0x00000037"
+          "match": "0x00000037",
+          "width_bits": 32
         }
       ],
       "fields": [
         {
           "name": "simm22",
-          "width": 22,
           "pieces": [
             {
               "instruction_lsb": 15,
@@ -1754,27 +1159,27 @@
               "width": 5
             }
           ],
-          "signedness": "signed"
+          "signedness": "signed",
+          "width": 22
         }
       ],
+      "length_bits": 32,
+      "mnemonic": "J",
       "owner": "PTO permanently retired scalar encoding; retained to prevent binary reinterpretation",
       "status": "reserved-in-pto"
     },
     {
-      "mnemonic": "JR",
-      "length_bits": 32,
       "encoding": [
         {
           "index": 0,
-          "width_bits": 32,
           "mask": "0x0000707f",
-          "match": "0x00006027"
+          "match": "0x00006027",
+          "width_bits": 32
         }
       ],
       "fields": [
         {
           "name": "SrcL",
-          "width": 5,
           "pieces": [
             {
               "instruction_lsb": 15,
@@ -1782,11 +1187,11 @@
               "width": 5
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 5
         },
         {
           "name": "SrcZero",
-          "width": 5,
           "pieces": [
             {
               "instruction_lsb": 20,
@@ -1794,11 +1199,11 @@
               "width": 5
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 5
         },
         {
           "name": "simm12",
-          "width": 12,
           "pieces": [
             {
               "instruction_lsb": 25,
@@ -1811,42 +1216,42 @@
               "width": 5
             }
           ],
-          "signedness": "signed"
+          "signedness": "signed",
+          "width": 12
         }
       ],
+      "length_bits": 32,
+      "mnemonic": "JR",
       "owner": "PTO permanently retired scalar encoding; retained to prevent binary reinterpretation",
       "status": "reserved-in-pto"
     },
     {
-      "mnemonic": "BC.IALL",
-      "length_bits": 32,
       "encoding": [
         {
           "index": 0,
-          "width_bits": 32,
           "mask": "0xffffffff",
-          "match": "0x0010402b"
+          "match": "0x0010402b",
+          "width_bits": 32
         }
       ],
       "fields": [],
+      "length_bits": 32,
+      "mnemonic": "BC.IALL",
       "owner": "PTO permanently retired scalar encoding; retained to prevent binary reinterpretation",
       "status": "reserved-in-pto"
     },
     {
-      "mnemonic": "BC.IVA",
-      "length_bits": 32,
       "encoding": [
         {
           "index": 0,
-          "width_bits": 32,
           "mask": "0xfff07fff",
-          "match": "0x0000402b"
+          "match": "0x0000402b",
+          "width_bits": 32
         }
       ],
       "fields": [
         {
           "name": "SrcL",
-          "width": 5,
           "pieces": [
             {
               "instruction_lsb": 15,
@@ -1854,27 +1259,27 @@
               "width": 5
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 5
         }
       ],
+      "length_bits": 32,
+      "mnemonic": "BC.IVA",
       "owner": "PTO permanently retired scalar encoding; retained to prevent binary reinterpretation",
       "status": "reserved-in-pto"
     },
     {
-      "mnemonic": "FEXP",
-      "length_bits": 32,
       "encoding": [
         {
           "index": 0,
-          "width_bits": 32,
           "mask": "0xf9f0707f",
-          "match": "0x0000307b"
+          "match": "0x0000307b",
+          "width_bits": 32
         }
       ],
       "fields": [
         {
           "name": "RegDst",
-          "width": 5,
           "pieces": [
             {
               "instruction_lsb": 7,
@@ -1882,11 +1287,11 @@
               "width": 5
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 5
         },
         {
           "name": "SrcL",
-          "width": 5,
           "pieces": [
             {
               "instruction_lsb": 15,
@@ -1894,11 +1299,11 @@
               "width": 5
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 5
         },
         {
           "name": "SrcType",
-          "width": 2,
           "pieces": [
             {
               "instruction_lsb": 25,
@@ -1906,9 +1311,12 @@
               "width": 2
             }
           ],
-          "signedness": "encoding-defined"
+          "signedness": "encoding-defined",
+          "width": 2
         }
       ],
+      "length_bits": 32,
+      "mnemonic": "FEXP",
       "owner": "PTO permanently retired scalar encoding; retained to prevent binary reinterpretation",
       "status": "reserved-in-pto"
     }

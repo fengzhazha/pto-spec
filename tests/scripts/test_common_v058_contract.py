@@ -120,7 +120,7 @@ class CommonV058ContractTest(unittest.TestCase):
             self.assertNotIn(deleted, active_names)
             self.assertNotIn(deleted, reserved_names)
 
-    def test_two_level_conditional_branches_are_reserved_not_active(self) -> None:
+    def test_two_level_conditional_branches_are_released_not_active(self) -> None:
         conditional_branches = {
             "B.EQ",
             "B.NE",
@@ -138,7 +138,7 @@ class CommonV058ContractTest(unittest.TestCase):
         }
 
         self.assertTrue(conditional_branches.isdisjoint(active_names))
-        self.assertTrue(conditional_branches <= reserved_names)
+        self.assertTrue(conditional_branches.isdisjoint(reserved_names))
 
     def test_b_ios_reuses_the_former_b_iod_slot(self) -> None:
         forms = [form for form in self.command["forms"] if form["mnemonic"] == "B.IOS"]

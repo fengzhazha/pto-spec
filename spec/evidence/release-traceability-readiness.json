@@ -100,23 +100,6 @@
     },
     {
       "executable": false,
-      "id": "PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001",
-      "owners": [
-        "asl/arch/overview/encoding-ownership.asl"
-      ],
-      "readiness_subjects": [
-        "ADR-BLOCK-0010",
-        "ADR-BLOCK-0014",
-        "ADR-GOV-0001",
-        "ADR-GOV-0005",
-        "ADR-TILE-0007"
-      ],
-      "tests": [
-        "PTO-AVS-ARCH-OVERVIEW-ENCODING-OWNERSHIP-STATIC-001"
-      ]
-    },
-    {
-      "executable": false,
       "id": "PTO-ARCH-CORE-SYNCHRONIZATION-001",
       "owners": [
         "asl/arch/state/core-synchronization.asl"
@@ -148,24 +131,6 @@
     },
     {
       "executable": false,
-      "id": "PTO-ARCH-DMA-ENCODING-ONLY-001",
-      "owners": [
-        "asl/arch/overview/encoding-ownership.asl"
-      ],
-      "readiness_subjects": [
-        "ADR-GOV-0014",
-        "ADR-MEM-0007"
-      ],
-      "tests": [
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-L-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-S-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DL-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DS-001",
-        "PTO-AVS-ARCH-OVERVIEW-ENCODING-OWNERSHIP-STATIC-001"
-      ]
-    },
-    {
-      "executable": false,
       "id": "PTO-ARCH-ENCODING-OWNERSHIP-001",
       "owners": [
         "asl/arch/overview/encoding-ownership.asl"
@@ -181,15 +146,7 @@
         "ADR-TILE-0013"
       ],
       "tests": [
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-EQ-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GEU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LTU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NZ-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-TEXT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-Z-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-FIXUP-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-LONG-BSTART-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MACHINE-BLOCK-001",
@@ -1940,6 +1897,7 @@
       ],
       "readiness_subjects": [
         "ADR-BLOCK-0012",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0009",
         "ADR-CUBE-0016",
@@ -4704,6 +4662,7 @@
       ],
       "readiness_subjects": [
         "ADR-BLOCK-0012",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0009",
         "ADR-CUBE-0016",
@@ -4855,6 +4814,7 @@
       ],
       "readiness_subjects": [
         "ADR-CUBE-0003",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0006",
         "ADR-GOV-0013",
         "ADR-TILE-0005"
@@ -20233,6 +20193,7 @@
       "readiness_subjects": [
         "ADR-BLOCK-0006",
         "ADR-BLOCK-0007",
+        "ADR-CUBE-0004",
         "ADR-GOV-0004",
         "ADR-GOV-0005",
         "ADR-GOV-0013",
@@ -21804,6 +21765,7 @@
         "asl/tile/layout-and-rearrangement/layout/TMOV.asl"
       ],
       "readiness_subjects": [
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0016",
         "ADR-GOV-0015"
@@ -21830,6 +21792,7 @@
         "asl/tile/layout-and-rearrangement/layout/TMOV.asl"
       ],
       "readiness_subjects": [
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-GOV-0015"
       ],
@@ -23052,7 +23015,7 @@
     "asl/arch/memory-model/memory-events.asl": "a8fed0a06b16c37329a77eb16c109e48ee8af13e66e071782b82ff1719bbcab1",
     "asl/arch/memory-model/ordering.asl": "e4ec62845bce2162cb5b18d7170f2194b2b0f93f442cce40c0bf6cab273d18c5",
     "asl/arch/overview/architecture.asl": "e1cfad2c51711b1c9f434e57a3da8e68c184ccb6876de5ec02309ef20e52d3ee",
-    "asl/arch/overview/encoding-ownership.asl": "0525183ae57c255279a16007cbdf09b5e495cd686b0d9b489c9b3ab7dffefa9b",
+    "asl/arch/overview/encoding-ownership.asl": "ad1336067d591d25128dac7aa200b12749ac9397b0a35b294e1e96ddb5ae3afd",
     "asl/arch/overview/instruction-classification.asl": "e87535306adbd18629ee38dd80f84eb4c4a07c7371bff80ebd26b6b386330c9c",
     "asl/arch/programming-model/core-pe-topology.asl": "da295e6d0b163888ccc5fd813815c255453956125b9ac9ccced1b2f1227ffe7a",
     "asl/arch/programming-model/execution-context.asl": "55818442096f0152e16b0ace1d93f30f6a682818ad6810da253ccce876439626",
@@ -24007,7 +23970,7 @@
     "docs/arch/memory-model/memory-events.md": "66e3af1351612b8e88571e9c5573ca267fa7d51056be19ff360798e34d1e42df",
     "docs/arch/memory-model/ordering.md": "2f5147c920a423dd47749d04a95e58cbb0acf381185f0be06006c8e133ae5d0a",
     "docs/arch/overview/architecture.md": "36eadc6152d9324850b4997e88381f5edae80d411b73d715b8d3ad66b288c34b",
-    "docs/arch/overview/encoding-ownership.md": "2c5d367926b2e3834af9dede673abbda892155764af4e34086d87a458b61e221",
+    "docs/arch/overview/encoding-ownership.md": "4c7b4fd8f9e45eaad7868b06af1520811417a6aefdb4281b280fcfb8f1191d49",
     "docs/arch/overview/instruction-classification.md": "dfebaacf8b5879fb25cef66204402420fd52de084ac1c47b0b784ed5237c028d",
     "docs/arch/programming-model/core-pe-topology.md": "b4328a739c9e78ce9794e724dbf9f60111d20c37308c04317004f577ad46cdb5",
     "docs/arch/programming-model/execution-context.md": "369345062d41e82287ecb7952853155121249b04701953baab05d28688d073c6",
@@ -24913,8 +24876,8 @@
     "docs/tile/tile-scalar-and-immediate/logical/TSHLS.md": "3468d32bfc109054b34933c9615b75a3d580bfc9c81927f14886bb9e68a00686",
     "docs/tile/tile-scalar-and-immediate/logical/TSHRS.md": "62dcde9b4bd2846b61d257f45d12890656f1dd8e1b2c3af16fa6bccb52efbef4",
     "docs/tile/tile-scalar-and-immediate/logical/TXORS.md": "c1cb91235562bf626eb318e5b43c35d9fbc381b68c060a89bc816cc918980805",
-    "spec/evidence/adr-index.json": "bff5dfe6a905ea296436d46747b8711a1de74756a2980bca40ae5ef81b5f4694",
-    "spec/evidence/instruction-contract-closure.json": "0eb3c0c6bcc669ef81061a4cd1ab1a37077ad515653ad89c99a628640ea95796",
+    "spec/evidence/adr-index.json": "6aaecab1b2bb3e3f80ee45ca3195aa870430f8d31c87128eb043d852a780ece1",
+    "spec/evidence/instruction-contract-closure.json": "01b47084b4c9885ccf82d57c8963dbaf1cd1bd531d6c6d7a39d4028115c97361",
     "tests/asl/arch/data-types/fault/arch-fault-complete-trap-envelope-001.asl": "6c18bfdff0279b6d4fbaf3cb3c8e1ee111b4d5e82e1688136b88be6fa7902ba3",
     "tests/asl/arch/data-types/fault/arch-static-fault-contract-001.asl": "09298fe7a9f3232db427f7d0f0b8a64d3cf22fb5374675f2e1a72145d8ef89ee",
     "tests/asl/arch/data-types/floating-point/arch-static-floating-point-contract-001.asl": "88ba63e7b74ee830e8e5ea54b14571d9a12631ea4a92e9e1a9aab30f4579af1e",
@@ -25045,27 +25008,15 @@
     "tests/asl/arch/overview/architecture/arch-static-architecture-contract-001.asl": "807818223d14c98b06937c0b0a1d06686bb1f61accc46ab7766e662e0d22e55a",
     "tests/asl/arch/overview/encoding-ownership/arch-bound-fixup-001.asl": "77d6e276bd208225f1d0900a50795cce9a64155ae79fa7cf7caee829dfb6370b",
     "tests/asl/arch/overview/encoding-ownership/arch-bound-vector-root-001.asl": "e778101142943a1e42a3687f63ba8246964f6b6d63f34b3724f9610f55fabf90",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-eq-001.asl": "cea345885272703a80ea850923b377514facf93476c938a05d1b8f2c621804f7",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ge-001.asl": "4750aa8f24cefef806b243b511a3f5b441fc185df3ec7c3c91383aa08c795e10",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-geu-001.asl": "0acb7932283be514c98eed84562f66e8da88bb6e6898a94acc8e702c383a67e0",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-lt-001.asl": "ee473641d21d3e28a9f0d614079f842a8efa6f534959b5fc32342cc4f53e051f",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ltu-001.asl": "19e3ba287b00231bec90b4bf033f261f17f2c628c6099d0f65c642f2a96164bb",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ne-001.asl": "2fb85de898132b7acd0efdbdf4a82b833b32fb17f5ca6f4bd1d02674ab87635d",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-nz-001.asl": "065ee900d65ced19a16ab93432fe657e52ce8752559ba89d2bc95f5dc0b30586",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-b-text-001.asl": "ce37b6bf0c2f57425d2f58a7a1a319383d50102cb50d0ca14bb5c7e43b2da521",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-b-z-001.asl": "dfc72b30011b730b554ac7c944c3f5a7b283eade40a7b8c56d0e0d5ce8c83e1e",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-dma-free-l-001.asl": "ba4b4ad23d9098b04ba0f1d2c789076a953cc6e2aee954250c8456f7056ac1f3",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-dma-free-s-001.asl": "b4ac9eb4a64541bff196db5125f901cd0fd40b4eee37e1e452771eb871bab25a",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-long-bstart-001.asl": "ade055c8411fe1c06fcc5464c6c1ed6bc217111655a3a77ed59c4261b83fc898",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-machine-block-001.asl": "06b94224aacf6a335a9e7ea0274d4c126b2a5e8348db8581ace441cece05ded2",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-mcopy-dl-001.asl": "e2cd4b5a9bafb2eeec9d47a180141ffadda03e72c278317ca73a3d529b86dd94",
-    "tests/asl/arch/overview/encoding-ownership/arch-fault-mcopy-ds-001.asl": "ce53bbd75e41eb23e3a1a9cb30a2ff5a7f39d5af7e8121c8dd38bdea669ce97b",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-retired-bc-iall-001.asl": "30529bcfea1de748685c088c1f22acca66e534d531b2d09234a07228bf94a313",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-retired-bc-iva-001.asl": "7d665493d29d353966b62b41a97b211a21347918b7314ed6ee2d7a9bc107f0af",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-retired-fexp-001.asl": "41b423a8c38876dd2f8920a1812976e575a07fe72591c107509d0b4d26408a38",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-retired-j-001.asl": "4ea0010710e969af6b938276b91439fcfd3c12e68130abdc913400253e036168",
     "tests/asl/arch/overview/encoding-ownership/arch-fault-retired-jr-001.asl": "5554e30e3be37ecfda3110cd981c178fbcb4b61185b8b5f5d8d4f12dc30c966e",
-    "tests/asl/arch/overview/encoding-ownership/arch-static-encoding-ownership-contract-001.asl": "0b4ed8f0b68a5fd0b05e2c435162716ddc12c110245d26ac8dc98ab74a990f2a",
+    "tests/asl/arch/overview/encoding-ownership/arch-static-encoding-ownership-contract-001.asl": "d0269564c67e8dae296af82b9438fbe7c010ce8563194ff018dd43987687b8ec",
     "tests/asl/arch/overview/instruction-classification/arch-static-instruction-classification-contract-001.asl": "57475a413aacfd24f87cdaee98cb6f085ec292bed4dbedd1ed057a792fb6e6fd",
     "tests/asl/arch/programming-model/core-pe-topology/arch-static-core-pe-topology-contract-001.asl": "0b0df475a9fbaaba75b00cba8376f3fad6185fda75fb16e10fadad1e51ebfef9",
     "tests/asl/arch/programming-model/execution-context/arch-state-temporary-queue-validity-001.asl": "80d8a8fc0d55071ffc3213590bef0cdada0bffa8b61797a4dd7dd80f31b88443",
@@ -29490,9 +29441,9 @@
     "mnemonic_count": 666,
     "mnemonic_semantic_gap_count": 0,
     "mnemonics_without_semantic_tests": [],
-    "requirement_count": 1150,
+    "requirement_count": 1148,
     "status": "closed",
-    "test_count": 4568,
+    "test_count": 4556,
     "uncovered_executable_requirement_count": 0,
     "uncovered_executable_requirements": [],
     "uncovered_unit_count": 0,
@@ -37341,76 +37292,6 @@
       "source": "asl/arch/data-types/formats/e8m0.asl"
     },
     {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-EQ-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-eq-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "cea345885272703a80ea850923b377514facf93476c938a05d1b8f2c621804f7",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GE-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ge-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "4750aa8f24cefef806b243b511a3f5b441fc185df3ec7c3c91383aa08c795e10",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GEU-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-geu-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "0acb7932283be514c98eed84562f66e8da88bb6e6898a94acc8e702c383a67e0",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LT-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-lt-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "ee473641d21d3e28a9f0d614079f842a8efa6f534959b5fc32342cc4f53e051f",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LTU-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ltu-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "19e3ba287b00231bec90b4bf033f261f17f2c628c6099d0f65c642f2a96164bb",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NE-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-ne-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "2fb85de898132b7acd0efdbdf4a82b833b32fb17f5ca6f4bd1d02674ab87635d",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NZ-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-nz-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "065ee900d65ced19a16ab93432fe657e52ce8752559ba89d2bc95f5dc0b30586",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
       "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-TEXT-001",
       "kind": "fault",
       "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-text-001.asl",
@@ -37418,36 +37299,6 @@
         "PTO-ARCH-ENCODING-OWNERSHIP-001"
       ],
       "sha256": "ce37b6bf0c2f57425d2f58a7a1a319383d50102cb50d0ca14bb5c7e43b2da521",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-Z-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-b-z-001.asl",
-      "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001"
-      ],
-      "sha256": "dfc72b30011b730b554ac7c944c3f5a7b283eade40a7b8c56d0e0d5ce8c83e1e",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-L-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-dma-free-l-001.asl",
-      "requirements": [
-        "PTO-ARCH-DMA-ENCODING-ONLY-001"
-      ],
-      "sha256": "ba4b4ad23d9098b04ba0f1d2c789076a953cc6e2aee954250c8456f7056ac1f3",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-S-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-dma-free-s-001.asl",
-      "requirements": [
-        "PTO-ARCH-DMA-ENCODING-ONLY-001"
-      ],
-      "sha256": "b4ac9eb4a64541bff196db5125f901cd0fd40b4eee37e1e452771eb871bab25a",
       "source": "asl/arch/overview/encoding-ownership.asl"
     },
     {
@@ -37478,26 +37329,6 @@
         "PTO-ARCH-ENCODING-OWNERSHIP-001"
       ],
       "sha256": "06b94224aacf6a335a9e7ea0274d4c126b2a5e8348db8581ace441cece05ded2",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DL-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-mcopy-dl-001.asl",
-      "requirements": [
-        "PTO-ARCH-DMA-ENCODING-ONLY-001"
-      ],
-      "sha256": "e2cd4b5a9bafb2eeec9d47a180141ffadda03e72c278317ca73a3d529b86dd94",
-      "source": "asl/arch/overview/encoding-ownership.asl"
-    },
-    {
-      "id": "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DS-001",
-      "kind": "fault",
-      "path": "tests/asl/arch/overview/encoding-ownership/arch-fault-mcopy-ds-001.asl",
-      "requirements": [
-        "PTO-ARCH-DMA-ENCODING-ONLY-001"
-      ],
-      "sha256": "ce53bbd75e41eb23e3a1a9cb30a2ff5a7f39d5af7e8121c8dd38bdea669ce97b",
       "source": "asl/arch/overview/encoding-ownership.asl"
     },
     {
@@ -38320,11 +38151,9 @@
       "kind": "static-invariant",
       "path": "tests/asl/arch/overview/encoding-ownership/arch-static-encoding-ownership-contract-001.asl",
       "requirements": [
-        "PTO-ARCH-ENCODING-OWNERSHIP-001",
-        "PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001",
-        "PTO-ARCH-DMA-ENCODING-ONLY-001"
+        "PTO-ARCH-ENCODING-OWNERSHIP-001"
       ],
-      "sha256": "0b4ed8f0b68a5fd0b05e2c435162716ddc12c110245d26ac8dc98ab74a990f2a",
+      "sha256": "d0269564c67e8dae296af82b9438fbe7c010ce8563194ff018dd43987687b8ec",
       "source": "asl/arch/overview/encoding-ownership.asl"
     },
     {
@@ -77272,6 +77101,7 @@
       "readiness_subjects": [
         "ADR-BLOCK-0018",
         "ADR-BLOCK-0019",
+        "ADR-CUBE-0004",
         "ADR-GOV-0013",
         "ADR-NUM-0004",
         "ADR-NUM-0006",
@@ -77825,22 +77655,10 @@
         "ADR-TILE-0013"
       ],
       "semantic_tests": [
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-EQ-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GEU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LTU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NZ-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-TEXT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-Z-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-L-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-S-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-FIXUP-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-LONG-BSTART-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MACHINE-BLOCK-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DL-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DS-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-BC-IALL-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-BC-IVA-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-FEXP-001",
@@ -77851,22 +77669,10 @@
       "source": "asl/arch/overview/encoding-ownership.asl",
       "surface": "arch",
       "tests": [
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-EQ-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-GEU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-LTU-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NE-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-NZ-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-TEXT-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-B-Z-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-L-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-DMA-FREE-S-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-FIXUP-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-LONG-BSTART-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MACHINE-BLOCK-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DL-001",
-        "PTO-AVS-ARCH-ENCODING-OWNERSHIP-MCOPY-DS-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-BC-IALL-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-BC-IVA-001",
         "PTO-AVS-ARCH-ENCODING-OWNERSHIP-RETIRED-FEXP-001",
@@ -78695,6 +78501,7 @@
       "readiness_subjects": [
         "ADR-BLOCK-0012",
         "ADR-BLOCK-0019",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0009",
         "ADR-CUBE-0016",
@@ -82599,6 +82406,7 @@
       "mnemonic": null,
       "readiness_subjects": [
         "ADR-BLOCK-0015",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0007",
         "ADR-CUBE-0010",
         "ADR-CUBE-0011",
@@ -85047,6 +84855,7 @@
         "ADR-BLOCK-0005",
         "ADR-BLOCK-0016",
         "ADR-BLOCK-0019",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0016",
         "ADR-GOV-0013",
@@ -103385,6 +103194,7 @@
       "readiness_subjects": [
         "ADR-BLOCK-0006",
         "ADR-BLOCK-0007",
+        "ADR-CUBE-0004",
         "ADR-GOV-0004",
         "ADR-GOV-0005",
         "ADR-GOV-0009",
@@ -103593,6 +103403,7 @@
       "mnemonic": "TMOV",
       "readiness_subjects": [
         "ADR-BLOCK-0006",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0005",
         "ADR-CUBE-0016",
         "ADR-GOV-0004",
@@ -106477,6 +106288,7 @@
       "mnemonic": null,
       "readiness_subjects": [
         "ADR-CUBE-0003",
+        "ADR-CUBE-0004",
         "ADR-CUBE-0006",
         "ADR-GOV-0013",
         "ADR-TILE-0005"

@@ -17,7 +17,6 @@
     "unassigned"
   ],
   "affected_ndf": [
-    "PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001"
   ],
   "affected_units": [
     "PTO-ARCH-OVERVIEW-ENCODING-OWNERSHIP",

@@ -23,7 +23,7 @@ class DevelopmentIdentityTests(unittest.TestCase):
         self.assertEqual(current["catalog_counts"], {
             "scalar_forms": 468, "scoped_scalar_forms": 705,
             "command_forms": 106,
-            "tile_operations": 119, "reservations": 55,
+            "tile_operations": 119, "reservations": 43,
         })
 
     def test_historical_release_manifest_cannot_affect_development_identity(self):
@@ -62,10 +62,10 @@ class DevelopmentIdentityTests(unittest.TestCase):
             tiles,
             form_counts={"scalar_forms": 468, "scoped_scalar_forms": 705, "command_forms": 106},
             command_family_counts=module.COMMAND_FAMILY_COUNTS,
-            extension_reservation_count=55,
+            extension_reservation_count=43,
         )
         self.assertEqual(len(projection["scalar_and_command_forms"]), 1279)
-        self.assertEqual(len(projection["extension_encoding_reservations"]), 55)
+        self.assertEqual(len(projection["extension_encoding_reservations"]), 43)
         self.assertEqual(len(projection["tile_operations"]), 119)
 
     def test_encoding_mutation_changes_development_identity(self):
@@ -75,7 +75,7 @@ class DevelopmentIdentityTests(unittest.TestCase):
         commands = module.load_json("spec/catalog/command-forms.json")
         arguments = dict(form_counts={"scalar_forms": 468, "scoped_scalar_forms": 705, "command_forms": 106},
                          command_family_counts=dict(Counter(x["semantic_family"] for x in commands["forms"])),
-                         extension_reservation_count=55)
+                         extension_reservation_count=43)
         before = digest(module.encoding_projection(tiles, **arguments))
         modified = copy.deepcopy(scalar)
         modified["forms"][0]["encoding"][0]["match"] = "0xffffffff"
@@ -92,7 +92,7 @@ class DevelopmentIdentityTests(unittest.TestCase):
             tiles,
             form_counts={"scalar_forms": 468, "scoped_scalar_forms": 705, "command_forms": 106},
             command_family_counts=release.COMMAND_FAMILY_COUNTS,
-            extension_reservation_count=55,
+            extension_reservation_count=43,
         ))
         self.assertEqual(release_digest, expected["identity"]["encoding_projection_sha256"])
         scalar = json.loads((ROOT / "spec/catalog/scalar-forms.json").read_text())
@@ -111,7 +111,7 @@ class DevelopmentIdentityTests(unittest.TestCase):
                 tiles,
                 form_counts={"scalar_forms": 468, "scoped_scalar_forms": 705, "command_forms": 106},
                 command_family_counts=release.COMMAND_FAMILY_COUNTS,
-                extension_reservation_count=55,
+                extension_reservation_count=43,
             ))
         self.assertEqual(changed["catalog_counts"], expected["catalog_counts"])
         self.assertEqual(

@@ -113,6 +113,10 @@
 ---
 # ADR-MEM-0005: Scalar AMO totality, reservations, and restart
 
+> Scoped supersession: the `DMA.FREE.S/L` and `MCOPY.DS/DL` encoding-only
+> reservation in this record is released by the implementation tracked in
+> #467. The remainder of this record is unchanged.
+
 > Historical-evidence note: test paths named below record the evidence used when this ADR was accepted; they are not active architecture or release owners. Current ownership is the four-surface ASL tree, with per-ID AVS coverage projected into `spec/evidence/release-traceability-readiness.json`.
 
 - Date: 2026-07-30

@@ -23,7 +23,6 @@
   ],
   "affected_ndf": [
     "PTO-ARCH-COMMIT-EVENT-CONFORMANCE-001",
-    "PTO-ARCH-CONDITIONAL-BRANCH-RESERVATION-001",
     "PTO-ARCH-ENCODING-OWNERSHIP-001",
     "PTO-ARCH-STATE-CLOSURE-001",
     "PTO-ARCH-TEPL-ALIAS-001",
@@ -164,7 +163,7 @@ operations, and 46 occupied extension reservations while preserving the
 earlier inventory lines.
 
 The current development projection contains 468 Scalar forms, 106 active Block
-forms, 119 direct Tile operations, and 55 occupied extension reservations. The
+forms, 119 direct Tile operations, and 43 occupied extension reservations. The
 published release manifest remains an immutable historical release record.
 
 ## Consequences
