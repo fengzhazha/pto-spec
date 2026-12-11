@@ -15161,7 +15161,13 @@
       "affected_ndf": [
         "PTO-CUBE-AUX-CELLREG-001",
         "PTO-CUBE-CELL-STATE-001",
-        "PTO-CUBE-M32-B64-DOUBLE-CELL-001"
+        "PTO-CUBE-M32-B64-DOUBLE-CELL-001",
+        "PTO-B-DATR-FIELDS-001",
+        "PTO-CUBE-CELL-TRANSPORT-001",
+        "PTO-CUBE-LOCAL-MATRIX-001",
+        "PTO-TCI-CONTRACT-001",
+        "PTO-TMOV-SHARED-ND-TO-CUBE-001",
+        "PTO-TMOV-CUBE-TO-SHARED-ND-001"
       ],
       "affected_units": [
         "PTO-TILE-MODEL-DEFINEDNESS-ELEMENTS",
@@ -15184,7 +15190,14 @@
         "PTO-TILE-MODEL-LEGALITY-EXPDIF-OPERANDS",
         "PTO-TILE-MODEL-LEGALITY-LAYOUT-REARRANGEMENT",
         "PTO-TILE-MODEL-LEGALITY-PREDICATE-CARRIERS",
-        "PTO-TILE-MODEL-LEGALITY-REDUCTION-AND-EXPANSION"
+        "PTO-TILE-MODEL-LEGALITY-REDUCTION-AND-EXPANSION",
+        "PTO-ARCH-DATA-TYPES-TILE-DATA-TYPES",
+        "PTO-BLOCK-B-DATR",
+        "PTO-BLOCK-MODEL-DISPATCH-SHARED-CUBE-MATRIX",
+        "PTO-BLOCK-MODEL-STATE-CONTROL-STATE",
+        "PTO-TILE-MODEL-LEGALITY-MATRIX-CUBE-PRIMARY",
+        "PTO-TILE-TCI",
+        "PTO-TILE-TMOV"
       ],
       "amendments": [
         {
@@ -15287,6 +15300,36 @@
           "baseline": "b0165320a4b575b18d2f4d93faf40178f661ab49",
           "date": "2026-10-20",
           "issue": "https://github.com/PTO-ISA/pto-spec/issues/395"
+        },
+        {
+          "affected_ndf": [
+            "PTO-B-DATR-FIELDS-001",
+            "PTO-CUBE-CELL-STATE-001",
+            "PTO-CUBE-CELL-TRANSPORT-001",
+            "PTO-CUBE-LOCAL-MATRIX-001",
+            "PTO-CUBE-M32-B64-DOUBLE-CELL-001",
+            "PTO-TCI-CONTRACT-001",
+            "PTO-TMOV-SHARED-ND-TO-CUBE-001",
+            "PTO-TMOV-CUBE-TO-SHARED-ND-001"
+          ],
+          "affected_units": [
+            "PTO-ARCH-DATA-TYPES-TILE-DATA-TYPES",
+            "PTO-BLOCK-B-DATR",
+            "PTO-BLOCK-MODEL-DISPATCH-DESTINATION-SHAPE",
+            "PTO-BLOCK-MODEL-DISPATCH-SHARED-CUBE-MATRIX",
+            "PTO-BLOCK-MODEL-STATE-CONTROL-STATE",
+            "PTO-TILE-MODEL-LEGALITY-MATRIX-CUBE-PRIMARY",
+            "PTO-TILE-MODEL-SHAPE-CUBE-CELL",
+            "PTO-TILE-MODEL-SHAPE-CUBE-DOUBLE-CELL",
+            "PTO-TILE-TCI",
+            "PTO-TILE-TMOV"
+          ],
+          "approvers": [
+            "zhoubot (architecture decision recorded in NDF issue #461)"
+          ],
+          "baseline": "11018db1973051352af9e558b54967633703f18f",
+          "date": "2026-12-08",
+          "issue": "https://github.com/PTO-ISA/pto-spec/issues/461"
         }
       ],
       "approvers": [

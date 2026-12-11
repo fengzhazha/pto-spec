@@ -23,7 +23,13 @@
   "affected_ndf": [
     "PTO-CUBE-AUX-CELLREG-001",
     "PTO-CUBE-CELL-STATE-001",
-    "PTO-CUBE-M32-B64-DOUBLE-CELL-001"
+    "PTO-CUBE-M32-B64-DOUBLE-CELL-001",
+    "PTO-B-DATR-FIELDS-001",
+    "PTO-CUBE-CELL-TRANSPORT-001",
+    "PTO-CUBE-LOCAL-MATRIX-001",
+    "PTO-TCI-CONTRACT-001",
+    "PTO-TMOV-SHARED-ND-TO-CUBE-001",
+    "PTO-TMOV-CUBE-TO-SHARED-ND-001"
   ],
   "affected_units": [
     "PTO-TILE-MODEL-DEFINEDNESS-ELEMENTS",
@@ -46,7 +52,14 @@
     "PTO-TILE-MODEL-LEGALITY-EXPDIF-OPERANDS",
     "PTO-TILE-MODEL-LEGALITY-LAYOUT-REARRANGEMENT",
     "PTO-TILE-MODEL-LEGALITY-PREDICATE-CARRIERS",
-    "PTO-TILE-MODEL-LEGALITY-REDUCTION-AND-EXPANSION"
+    "PTO-TILE-MODEL-LEGALITY-REDUCTION-AND-EXPANSION",
+    "PTO-ARCH-DATA-TYPES-TILE-DATA-TYPES",
+    "PTO-BLOCK-B-DATR",
+    "PTO-BLOCK-MODEL-DISPATCH-SHARED-CUBE-MATRIX",
+    "PTO-BLOCK-MODEL-STATE-CONTROL-STATE",
+    "PTO-TILE-MODEL-LEGALITY-MATRIX-CUBE-PRIMARY",
+    "PTO-TILE-TCI",
+    "PTO-TILE-TMOV"
   ],
   "resolves": [],
   "supersedes": [],
@@ -155,6 +168,36 @@
         "PTO-TILE-MODEL-LEGALITY-REDUCTION-AND-EXPANSION",
         "PTO-TILE-MODEL-SHAPE-CUBE-CELL",
         "PTO-TILE-MODEL-STATE-ALLOCATION"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "baseline": "11018db1973051352af9e558b54967633703f18f",
+      "approvers": [
+        "zhoubot (architecture decision recorded in NDF issue #461)"
+      ],
+      "issue": "https://github.com/PTO-ISA/pto-spec/issues/461",
+      "affected_ndf": [
+        "PTO-B-DATR-FIELDS-001",
+        "PTO-CUBE-CELL-STATE-001",
+        "PTO-CUBE-CELL-TRANSPORT-001",
+        "PTO-CUBE-LOCAL-MATRIX-001",
+        "PTO-CUBE-M32-B64-DOUBLE-CELL-001",
+        "PTO-TCI-CONTRACT-001",
+        "PTO-TMOV-SHARED-ND-TO-CUBE-001",
+        "PTO-TMOV-CUBE-TO-SHARED-ND-001"
+      ],
+      "affected_units": [
+        "PTO-ARCH-DATA-TYPES-TILE-DATA-TYPES",
+        "PTO-BLOCK-B-DATR",
+        "PTO-BLOCK-MODEL-DISPATCH-DESTINATION-SHAPE",
+        "PTO-BLOCK-MODEL-DISPATCH-SHARED-CUBE-MATRIX",
+        "PTO-BLOCK-MODEL-STATE-CONTROL-STATE",
+        "PTO-TILE-MODEL-LEGALITY-MATRIX-CUBE-PRIMARY",
+        "PTO-TILE-MODEL-SHAPE-CUBE-CELL",
+        "PTO-TILE-MODEL-SHAPE-CUBE-DOUBLE-CELL",
+        "PTO-TILE-TCI",
+        "PTO-TILE-TMOV"
       ]
     }
   ],
@@ -379,3 +422,19 @@ implementation, AVS, PR or release validation. Compatibility is breaking for
 formerly accepted M16/M32 allocation-slack inputs and changed producer/parent
 physical geometry. TMOV adds legal forms without a new opcode. Release
 impact is required after the review baseline; publication is not authorized.
+
+## Local CELL REG layout from physical geometry (issue #461)
+
+[Architecture decision #461](https://github.com/PTO-ISA/pto-spec/issues/461) records the change against `11018db1973051352af9e558b54967633703f18f`. A producer already knows its capacity, physical column count and backing element width. These inputs identify M4, M8, M16 or M32 and allow subsequent TileOps to consume the resulting Local descriptor without repeating a layout attribute. Shared TREG continues to support RowMajor. This changes the interpretation of existing Local programs that depend on RowMajor, N8, or an assigned B.DATR.Layout value.
+
+A Shared/Local TMOV has equal physical byte capacities at its endpoints, including when the source is a subview. Null padding may remain undefined. Explicit Zero, Min or Max gives defined, typed padding. These rules preserve the transferred byte envelope and the meaning of the valid coordinates.
+
+The decision covers the natural packed-four-bit order of M4/M8, M32-only b64, independent geometry for Local matrix B and Bias, the all-Shared-input matrix D pitch, and TCI Step2D defaults. The proposed clause `PTO-CELL-REG-M-LAYOUT-001` will own Local layout selection. Issue #461 gives its numerical examples and acceptance criteria. The owning ASL clauses and their executable tests carry the implementation. Software and hardware consumers need the same specification version before exchanging Local CELL data. Exact-commit release verification is required for the implementation.
+
+## Local CELL REG 由物理几何确定布局（议题 #461）
+
+生产者已有每 PE 的字节容量、物理元素列数和 backing 位宽，三者足以确定 M4、M8、M16 或 M32。后继 TileOP 通过 Local 描述符消费数据。Shared TREG 继续支持 RowMajor。依赖 Local RowMajor、N8 或旧 B.DATR.Layout 数值的程序需要迁移。
+
+Shared 与 Local 之间执行 TMOV 时，选定源片段与目的 Tile 的物理字节容量相同。Null 允许目的填充区未定义；显式 Zero、Min 或 Max 给出相应类型的填充值。
+
+[架构议题 #461](https://github.com/PTO-ISA/pto-spec/issues/461) 记录了 M4/M8 的 4-bit 行内顺序、b64 的 M32 限制、本地矩阵 B 和 Bias 的独立布局、全 Shared 输入时 D 的物理列数，以及 TCI 的 Step2D 缺省值。拟新增的 `PTO-CELL-REG-M-LAYOUT-001` 拥有 Local 布局选择规则，实现由 owning ASL 和对应 AVS 承载。编译器、模拟器与 RTL 需要按同一版规范解释 Local 数据，发布时需要对精确提交做验证。
