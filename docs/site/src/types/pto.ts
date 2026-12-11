@@ -321,7 +321,13 @@ export interface PtoHighLevelAssembly {
   basis: string[];
 }
 
+export type PtoSystemRegister = {name: string; access: string} & (
+  | {scope: 'base'; address: string}
+  | {scope: 'context-family'; low_index: string; fixed_context?: number}
+);
+
 export interface PtoUnitWorkbenchData {
+  systemRegisters?: PtoSystemRegister[];
   manual?: {
     section: Exclude<ManualSection, 'encoding'>;
     asl: ManualAslProjection;
@@ -492,7 +498,7 @@ export interface PtoNdfDetailData {
   relationshipFallbackRoute: string;
 }
 
-export type PtoSearchEntryKind = 'adr' | 'ndf' | 'asl' | 'avs';
+export type PtoSearchEntryKind = 'adr' | 'ndf' | 'asl' | 'avs' | 'register';
 
 export interface PtoSearchEntry {
   id: string;

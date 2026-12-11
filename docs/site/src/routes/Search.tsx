@@ -10,8 +10,9 @@ export interface SearchRouteProps {
 }
 
 export default function Search({search}: SearchRouteProps): React.JSX.Element {
+  const registerCount = search.entries.filter((entry) => entry.kind === 'register').length;
   return (
-    <PortalShell title="Search the formal specification" description="Search released PTO ASL, NDF, AVS, and ADR identities.">
+    <PortalShell title="Search the formal specification" description="Search released PTO ASL, NDF, AVS, and ADR identities and system registers.">
       <main className={styles.page}>
         <LanguageFallbackNotice />
         <header className={styles.hero}>
@@ -20,7 +21,7 @@ export default function Search({search}: SearchRouteProps): React.JSX.Element {
             <h1>Specification search</h1>
             <p>Move from a stable identity to its workbench, generated documentation, relationship explorer, or exact released source.</p>
           </div>
-          <span className={styles.badge}>{search.entries.length} identities</span>
+          <span className={styles.badge}>{search.entries.length - registerCount} identities · {registerCount} registers</span>
         </header>
         <SearchWorkbench search={search} />
       </main>

@@ -14,6 +14,7 @@ import NdfClause from './NdfClause';
 import ReaderGuide from './ReaderGuide';
 import SemanticExecution from './SemanticExecution';
 import SourceLedger from './SourceLedger';
+import SystemRegisterIndex from './SystemRegisterIndex';
 import TloadStateTransitionDemo from './TloadStateTransitionDemo';
 import {LanguageFallbackNotice} from './releasePresentation';
 import styles from './PtoWorkbench.module.css';
@@ -63,6 +64,13 @@ export default function UnitWorkbenchView({unitData}: {unitData: PtoUnitWorkbenc
             </div>
             {presentation.identity && <code className={styles.badge}>{presentation.identity}</code>}
           </header>
+          {unitData.systemRegisters && (
+            <SystemRegisterIndex
+              registers={unitData.systemRegisters}
+              sourceUrl={unitData.source.githubUrl}
+              chinese={unitData.readerGuide.locale === 'zh-CN'}
+            />
+          )}
           {!unitData.composition && (
             <InstructionOverview
               metadata={metadata}
